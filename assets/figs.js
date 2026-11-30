@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_FIGS = '1796005261';
+/*build*/window.__BUILD_FIGS = '1796005765';
 /* Native figures — benchmark explorer reads the paper's Source Data CSVs. */
 (function () {
 'use strict';
@@ -76,7 +76,7 @@ var KIND = { gene_mean: 'statistical', knn: 'classical ML', svd: 'classical ML',
   tabicl_native: 'tabular FM, frozen', kumo_small: 'tabular FM, frozen', FuncMap: 'ours' };
 
 window.__bench = function (host, data, cfg) {
-  var st = { task: '2', k: 'K200', metric: cfg.metrics[0].id, dir: 'E' };
+  var st = { task: '2', k: 'K50', metric: cfg.metrics[0].id, dir: 'E' };
   var ctrls = tag('div', 'fx-ctrls', host);
   var plot = tag('div', 'fx-plot', host);
   var note = tag('div', 'fx-note', host);
@@ -102,7 +102,7 @@ window.__bench = function (host, data, cfg) {
     ctrls.innerHTML = '';
     group('Task', [{ id: '1', label: 'Imputation' }, { id: '2', label: 'Unseen screen' },
       { id: '3', label: 'Unseen study' }], st.task, function (v) { st.task = v; draw(); });
-    group('Revealed genes', ['K10', 'K50', 'K200'].map(function (k) {
+    group('Revealed genes', ['K10', 'K50'].map(function (k) {
       return { id: k, label: k.slice(1), off: st.task === '1' };
     }), st.task === '1' ? '' : st.k, function (v) { st.k = v; draw(); });
     if (cfg.dirs) group('Hits', [{ id: 'E', label: 'Enriched' }, { id: 'D', label: 'Depleted' }],

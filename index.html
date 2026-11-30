@@ -399,7 +399,7 @@ details.fx-src img{width:100%;height:auto;display:block}
   <h3>The headline result</h3>
   <p>The test that matters is not whether a model can fill gaps in a screen it has already seen, but whether it transfers to an experiment it has not. So we evaluated in three settings of increasing difficulty: <em>imputation</em> (recover held-out genes inside a partially observed screen), <em>unseen screen</em> (only K measured genes revealed, with sibling readouts from the same study removed), and <em>unseen study</em> (the whole publication excluded).</p>
   <p>On both generalization settings &mdash; unseen screen and unseen study &mdash; <strong>FuncMap beats every one of the nine baselines on both metrics</strong>, effect ranking and hit detection. Within-screen imputation is the easiest setting, and there FuncMap reaches &rho;&nbsp;=&nbsp;0.388&nbsp;&plusmn;&nbsp;0.001 and pooled-hit AUROC 0.826&nbsp;&plusmn;&nbsp;0.002; Kumo, the strongest baseline, matches it (0.388 and 0.827, both not significant). The separation appears once the target context is withheld: on unseen screens FuncMap leads both metrics at K&nbsp;=&nbsp;10 and K&nbsp;=&nbsp;50, and on unseen studies it leads both at K&nbsp;=&nbsp;50, with more anchors improving both metrics.</p>
-  <p>Across the 111 paired comparisons in this benchmark &mdash; including the supplementary K&nbsp;=&nbsp;200 setting &mdash; FuncMap is significantly ahead in 103 after multiple-testing correction, and is never significantly outperformed; in the remaining eight it is statistically indistinguishable from the best baseline. Scoring enriched and depleted hits separately gives 246 directional comparisons, of which FuncMap wins 239 on the same terms.</p>
+  <p>Across the 111 paired comparisons in the full benchmark, which includes a supplementary anchor count not shown here, FuncMap is significantly ahead in 103 after multiple-testing correction, and is never significantly outperformed; in the remaining eight it is statistically indistinguishable from the best baseline. Scoring enriched and depleted hits separately gives 246 directional comparisons, of which FuncMap wins 239 on the same terms.</p>
 
   <div class="fx">
     <div class="fx-h">Benchmark — effect ranking and hit detection</div>
@@ -407,7 +407,7 @@ details.fx-src img{width:100%;height:auto;display:block}
     <p class="fx-cap">Each bar is the mean of five runs; the whisker is the s.d. over runs and the open dots the individual runs. <b>★</b> marks a baseline that FuncMap significantly beats (<em>q</em>&nbsp;&lt;&nbsp;0.05, paired sign-flip test over studies with Benjamini–Hochberg correction across 111 contrasts); <span style="color:#2f6fb5">▲</span> would mark a baseline significantly ahead of FuncMap — there are none in these settings. The darker grey bar is the strongest baseline. <b>Note the y axis does not start at zero</b> — it is scaled to the spread of the bars in each setting, so differences are visible; the double slash on the axis marks the break. The dashed line marks chance (AUROC 0.5); the red bracket gives FuncMap’s margin over the strongest baseline. Hover or tab a bar for the paired difference and its 95% interval. Drawn live from the paper’s Source Data.</p>
     <details class="fx-src"><summary>The figure as it appears in the paper</summary>
       <div class="in"><img src="static/images/fig4.png" alt="The three prediction tasks and benchmark results against statistical, machine learning and single-cell foundation model baselines." loading="lazy">
-      <p class="fx-cap"><span class="lab">Figure 4.</span> <b>(a)</b> The three evaluation tasks; schematic colours are illustrative. <b>(b&ndash;d)</b> Spearman correlation of the signed effect and pooled-hit AUROC for imputation (b), unseen screens (c) and unseen studies (d), with 10, 50 or 200 revealed genes in c and d. Bars show the mean of five runs and black lines the s.d. over runs. Difference panels show FuncMap minus each baseline with percentile 95% intervals from 20,000 study bootstraps; filled markers denote <em>q</em>&nbsp;&lt;&nbsp;0.05 (paired sign-flip test over studies, Benjamini&ndash;Hochberg across 111 contrasts). Y axes are broken, so bar heights are not comparable between values of K.</p></div>
+      <p class="fx-cap"><span class="lab">Figure 4.</span> <b>(a)</b> The three evaluation tasks; schematic colours are illustrative. <b>(b&ndash;d)</b> Spearman correlation of the signed effect and pooled-hit AUROC for imputation (b), unseen screens (c) and unseen studies (d), with 10 or 50 revealed genes in c and d. Bars show the mean of five runs and black lines the s.d. over runs. Difference panels show FuncMap minus each baseline with percentile 95% intervals from 20,000 study bootstraps; filled markers denote <em>q</em>&nbsp;&lt;&nbsp;0.05 (paired sign-flip test over studies, Benjamini&ndash;Hochberg across all 111 contrasts in the benchmark). Y axes are broken, so bar heights are not comparable between values of K.</p></div>
     </details>
   </div>
 
@@ -510,12 +510,12 @@ details.fx-src img{width:100%;height:auto;display:block}
   });
 })();
 </script>
-<script src="assets/figs.js?v=1796005261" defer></script>
+<script src="assets/figs.js?v=1796005765" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1796005261';
+  var __EXPECTED_BUILD__ = '1796005765';
   var KEY = '__BUILD_FIGS';
   addEventListener('load', function () {
     setTimeout(function () {

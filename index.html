@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>T Cell Function Corpus</title>
+<title>TFuncDB &middot; Predicting T Cell Functions Beyond the Transcriptome</title>
 <meta name="description" content="A standardized atlas of functional T cell perturbation screens, curated by an AI agent, and FuncMap, a tabular transformer that predicts functional perturbation effects.">
-<meta property="og:title" content="Predicting T-cell Function beyond Transcriptome">
-<meta property="og:description" content="38 studies, 113 screens, 1.26M gene-level effects — and a model that predicts functional outcomes in unseen experimental contexts.">
+<meta property="og:title" content="Predicting T Cell Functions Beyond the Transcriptome">
+<meta property="og:description" content="38 publications, 182 assays, 1.26M gene-level effects — and a model that predicts functional outcomes in unseen experimental contexts.">
 <meta property="og:type" content="article">
 <link rel="icon" href="assets/logos/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,6 +99,8 @@ button{font:inherit;color:inherit}
 .hero-link.big:hover{background:#000;color:#fff;border-color:#000}
 .hero-link.big svg{width:17px;height:17px}
 .hero-link img{width:16px;height:16px;display:block}
+.hero-link svg{width:16px;height:16px;display:block}
+.top-nav .ext svg{width:15px;height:15px;display:block}
 .hero-link img.arxiv{width:auto;height:17px}
 .hero-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
@@ -265,7 +267,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 <a class="skip" href="#main">Skip to the article</a>
 
 <header class="site-header" id="top">
-  <a class="brand" href="#top" aria-label="T Cell Function Corpus, home">
+  <a class="brand" href="#top" aria-label="TFuncDB, home">
     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-linecap="round">
       <path d="M9.5 3.5C9.5 10.5 22.5 11.5 22.5 16S9.5 21.5 9.5 28.5" stroke="#111113" stroke-width="1.7"/>
       <path d="M22.5 3.5C22.5 10.5 9.5 11.5 9.5 16s13 5.5 13 12.5" stroke="#111113" stroke-width="1.7"/>
@@ -274,11 +276,13 @@ details.fx-src img{width:100%;height:auto;display:block}
       <path d="M14.6 20.6h2.8" stroke="#c98a1e" stroke-width="1.7"/>
       <path d="M11.2 24.4h9.6" stroke="#2f6fb5" stroke-width="1.7"/>
     </svg>
-    <span>T Cell Function Corpus</span>
+    <span>TFuncDB</span>
   </a>
   <nav class="top-nav" aria-label="Links">
     <a href="explore.html">Explore the database</a>
-    <a href="PAPER_URL" class="ext" rel="noopener"><img src="assets/logos/arxiv.svg" alt="arXiv" class="ext-logo arxiv"><span>Paper</span></a>
+    <!-- RELEASE: swap paper/funcmap-preprint.pdf -> arXiv URL (2 places, both marked) -->
+    <a href="paper/funcmap-preprint.pdf" class="ext" rel="noopener"><img src="assets/logos/arxiv.svg" alt="arXiv" class="ext-logo arxiv"><span>Paper</span></a>
+    <a href="https://huggingface.co/datasets/ymao17/funcmap" class="ext" rel="noopener"><img src="assets/logos/huggingface.svg" alt="" class="ext-logo"><span>Hugging Face</span></a>
     <a href="https://github.com/yuncongmao/t-cell-function-corpus" class="ext" rel="noopener"><img src="assets/logos/github.svg" alt="" class="ext-logo"><span>GitHub</span></a>
   </nav>
 </header>
@@ -287,24 +291,27 @@ details.fx-src img{width:100%;height:auto;display:block}
 
 <header class="hero">
   <p class="insts"><img src="assets/logos/stanford.png" alt="Stanford University" class="l-stanford"><img src="assets/logos/arc.png" alt="Arc Institute" class="l-arc"><img src="assets/logos/ucsf.png" alt="UCSF" class="l-ucsf"></p>
-  <h1>Predicting T-cell Function beyond Transcriptome</h1>
+  <h1>Predicting T Cell Functions Beyond the Transcriptome</h1>
   <p class="byline">
-    <span class="au"><a class="au-name" href="https://yuncongtobymao.com/" target="_blank" rel="noopener">Yuncong Mao</a><sup>1,3,6,†</sup><span class="sep">,</span></span>
-    <span class="au"><a class="au-name" href="#">Emma Dann</a><sup>4,5,†</sup><span class="sep">,</span></span>
-    <span class="au"><a class="au-name" href="https://x.com/Jiaru_Zou" target="_blank" rel="noopener">Jiaru Zou</a><sup>6</sup><span class="sep">,</span></span>
+    <span class="au"><a class="au-name" href="https://yuncongtobymao.com/" target="_blank" rel="noopener">Yuncong Mao</a><sup>1,2,3,&dagger;</sup><span class="sep">,</span></span>
+    <span class="au"><a class="au-name" href="#">Emma Dann</a><sup>4,5,&dagger;</sup><span class="sep">,</span></span>
+    <span class="au"><a class="au-name" href="https://x.com/Jiaru_Zou" target="_blank" rel="noopener">Jiaru Zou</a><sup>3</sup><span class="sep">,</span></span>
     <span class="au"><a class="au-name" href="#">Harrison Zhang</a><sup>1</sup><span class="sep">,</span></span>
-    <span class="au"><a class="au-name" href="https://seannwu.github.io/" target="_blank" rel="noopener">Sean Wu</a><sup>6</sup><span class="sep">,</span></span>
+    <span class="au"><a class="au-name" href="https://seannwu.github.io/" target="_blank" rel="noopener">Sean Wu</a><sup>3</sup><span class="sep">,</span></span>
+    <span class="au"><a class="au-name" href="#">Bum Seok Lee</a><sup>6</sup><span class="sep">,</span></span>
     <span class="au"><a class="au-name" href="#">Austin Hartman</a><sup>4</sup><span class="sep">,</span></span>
-    <span class="au"><a class="au-name" href="#">Yejin Choi</a><sup>6</sup><span class="sep">,</span></span>
+    <span class="au"><a class="au-name" href="#">Yejin Choi</a><sup>3</sup><span class="sep">,</span></span>
     <span class="au"><a class="au-name" href="#">Alexander Marson</a><sup>5</sup><span class="sep">,</span></span>
-    <span class="au"><a class="au-name" href="#">Theo Roth</a><sup>2,3,*</sup><span class="sep">,</span></span>
-    <span class="au"><a class="au-name" href="https://www.james-zou.com/" target="_blank" rel="noopener">James Zou</a><sup>1,*</sup></span>
+    <span class="au"><a class="au-name" href="#">Theo Roth</a><sup>2,7,*</sup><span class="sep">,</span></span>
+    <span class="au"><a class="au-name" href="https://www.james-zou.com/" target="_blank" rel="noopener">James Zou</a><sup>1,8,*</sup></span>
   </p>
-  <details class="affil-d"><summary>Affiliations</summary><ul class="affil-list"><li><sup>1</sup>Department of Biomedical Data Science, Stanford School of Medicine</li><li><sup>2</sup>Department of Pathology, Stanford School of Medicine</li><li><sup>3</sup>Arc Institute</li><li><sup>4</sup>Department of Genetics, Stanford School of Medicine</li><li><sup>5</sup>Department of Genetics, University of California San Francisco</li><li><sup>6</sup>Department of Computer Science, Stanford University</li></ul><p class="corr-note"><sup>†</sup>These authors contributed equally &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding authors</p></details>
+  <details class="affil-d"><summary>Affiliations</summary><ul class="affil-list"><li><sup>1</sup>Department of Biomedical Data Science, Stanford School of Medicine</li><li><sup>2</sup>Arc Institute, Palo Alto</li><li><sup>3</sup>Department of Computer Science, Stanford University</li><li><sup>4</sup>Department of Genetics, Stanford School of Medicine</li><li><sup>5</sup>Department of Genetics, University of California San Francisco</li><li><sup>6</sup>Stanford Center for Cancer Cell Therapy</li><li><sup>7</sup>Department of Pathology, Stanford School of Medicine</li><li><sup>8</sup>Chan Zuckerberg Biohub, San Francisco</li></ul><p class="corr-note"><sup>†</sup>These authors contributed equally &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding authors</p></details>
   <p class="date">Preprint &middot; 2026</p>
   <p class="hero-links">
-    <a class="hero-link" href="PAPER_URL" rel="noopener"><img src="assets/logos/arxiv.svg" alt="arXiv" class="arxiv"><span>Paper</span></a>
+    <!-- RELEASE: swap paper/funcmap-preprint.pdf -> arXiv URL (2 places, both marked) -->
+    <a class="hero-link" href="paper/funcmap-preprint.pdf" rel="noopener"><img src="assets/logos/arxiv.svg" alt="arXiv" class="arxiv"><span>Paper</span></a>
     <a class="hero-link big" href="explore.html"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Explore the data</span></a>
+    <a class="hero-link" href="https://huggingface.co/datasets/ymao17/funcmap" rel="noopener"><img src="assets/logos/huggingface.svg" alt=""><span>Hugging Face</span></a>
     <a class="hero-link" href="https://github.com/yuncongmao/t-cell-function-corpus" rel="noopener"><img src="assets/logos/github.svg" alt=""><span>Code</span></a>
   </p>
 
@@ -316,7 +323,7 @@ details.fx-src img{width:100%;height:auto;display:block}
   <h2>Transcriptional response is not functional outcome</h2>
   <p>Understanding how genetic perturbations affect cellular function is a central goal of T&nbsp;cell engineering, with direct implications for cancer therapeutics. Recent perturbation models have made real progress in predicting transcriptional responses &mdash; but a change in gene expression does not necessarily translate into proliferation, persistence, or cytotoxicity.</p>
   <p>Learning those relationships has been limited by the absence of a unified functional screening dataset. Published studies remain scattered across heterogeneous supplementary tables, with inconsistent experimental annotations, phenotype definitions and effect-size conventions.</p>
-  <p>We introduce the <strong>T Cell Function Corpus</strong>, a standardized atlas of functional genetic perturbation screens assembled by an AI curation agent, and <strong>FuncMap</strong>, a tabular transformer that learns transferable relationships between perturbations and functional phenotypes across experimental contexts. Evaluated on held-out studies, FuncMap consistently outperformed statistical, machine-learning and single-cell foundation-model baselines at predicting perturbation effect rankings and identifying functional hits. With only a small number of measured genes from a new screen, it can predict effects for unmeasured perturbations &mdash; a practical way to extend focused experiments beyond their original scope.</p>
+  <p>We introduce the <strong>TFuncDB</strong>, a standardized atlas of functional genetic perturbation screens assembled by an AI curation agent, and <strong>FuncMap</strong>, a tabular transformer that learns transferable relationships between perturbations and functional phenotypes across experimental contexts. Evaluated on held-out studies, FuncMap consistently outperformed statistical, machine-learning and single-cell foundation-model baselines at predicting perturbation effect rankings and identifying functional hits. With only a small number of measured genes from a new screen, it can predict effects for unmeasured perturbations &mdash; a practical way to extend focused experiments beyond their original scope.</p>
 </section>
 
 <section id="corpus">
@@ -327,10 +334,10 @@ details.fx-src img{width:100%;height:auto;display:block}
   <div class="keys">
     <div><span class="n" data-k>38</span><span class="l">publications</span></div>
     <div><span class="n" data-k>182</span><span class="l">assays</span></div>
-    <div><span class="n" data-k>26,582</span><span class="l">genes</span></div>
-    <div><span class="n" data-k>1.26M</span><span class="l">gene-level effects</span></div>
+    <div><span class="n" data-k>26,580</span><span class="l">genes</span></div>
+    <div><span class="n" data-k>1,256,561</span><span class="l">gene-level effects</span></div>
   </div>
-  <p class="cap">Studies published between 2018 and 2026.</p>
+  <p class="cap">Studies published between 2018 and 2026. The corpus spans 109,273 unique gene-by-perturbation-type combinations, a mean of 6,904 effects per assay, and covers human (123 assays), mouse (48) and rat (11) studies, with both TCR (118) and CAR (64) T&nbsp;cell assays. CRISPR knockout is the largest modality at 132 assays and 1,054,206 effects. Against BioGRID ORCS (v2.0.18) the corpus provides 5.3&times; more publications, 7.5&times; more screens and 4.5&times; more phenotype readouts in shared screens.</p>
 
   <div class="fx">
     <div class="fx-h">What the corpus contains</div>
@@ -390,8 +397,8 @@ details.fx-src img{width:100%;height:auto;display:block}
 
   <h3>The headline result</h3>
   <p>The test that matters is not whether a model can fill gaps in a screen it has already seen, but whether it transfers to an experiment it has not. So we evaluated in three settings of increasing difficulty: <em>imputation</em> (recover held-out genes inside a partially observed screen), <em>unseen screen</em> (only K measured genes revealed, with sibling readouts from the same study removed), and <em>unseen study</em> (the whole publication excluded).</p>
-  <p>On both generalization settings &mdash; unseen screen and unseen study &mdash; <strong>FuncMap beats every one of the nine baselines on both metrics</strong>, effect ranking and hit detection. With 200 revealed genes it reaches &rho;&nbsp;=&nbsp;0.392 and hit AUROC 0.829 on a screen it has never seen, which is what it scores when imputing inside a screen it has. Excluding the entire study costs it surprisingly little: &rho;&nbsp;=&nbsp;0.244 and AUROC 0.785, still ahead of Kumo, the strongest baseline, at 0.233 and 0.768.</p>
-  <p>Across all 111 paired comparisons in this benchmark FuncMap is significantly ahead in 109, and no baseline is ever significantly ahead of it. The two exceptions are both in the easiest setting: a tie with Kumo on imputation &rho;, and unseen-screen &rho; at K&nbsp;=&nbsp;10 against kNN.</p>
+  <p>On both generalization settings &mdash; unseen screen and unseen study &mdash; <strong>FuncMap beats every one of the nine baselines on both metrics</strong>, effect ranking and hit detection. Within-screen imputation is the easiest setting, and there FuncMap reaches &rho;&nbsp;=&nbsp;0.388&nbsp;&plusmn;&nbsp;0.001 and pooled-hit AUROC 0.826&nbsp;&plusmn;&nbsp;0.002; Kumo, the strongest baseline, matches it (0.388 and 0.827, both not significant). The separation appears once the target context is withheld: on unseen screens FuncMap leads both metrics at K&nbsp;=&nbsp;10 and K&nbsp;=&nbsp;50, and on unseen studies it leads both at K&nbsp;=&nbsp;50, with more anchors improving both metrics.</p>
+  <p>Across the 111 paired comparisons in this benchmark &mdash; including the supplementary K&nbsp;=&nbsp;200 setting &mdash; FuncMap is significantly ahead in 103 after multiple-testing correction, and is never significantly outperformed; in the remaining eight it is statistically indistinguishable from the best baseline. Scoring enriched and depleted hits separately gives 246 directional comparisons, of which FuncMap wins 239 on the same terms.</p>
 
   <div class="fx">
     <div class="fx-h">Benchmark — effect ranking and hit detection</div>
@@ -409,15 +416,15 @@ details.fx-src img{width:100%;height:auto;display:block}
         <tr><th class="m">Task</th><th>Setting</th><th>Spearman &rho;</th><th>Hit AUROC</th><th>Strongest baseline</th></tr>
       </thead>
       <tbody>
-        <tr class="ours"><td class="m">Imputation</td><td><span class="cell">20% held out</span></td><td><span class="cell">0.387</span></td><td><span class="cell hi">0.829</span></td><td><span class="cell">Kumo 0.387 / 0.809</span></td></tr>
-        <tr class="ours"><td class="m">Unseen screen</td><td><span class="cell">K = 200</span></td><td><span class="cell hi">0.392</span></td><td><span class="cell hi">0.829</span></td><td><span class="cell">Kumo 0.383 / 0.806</span></td></tr>
-        <tr class="ours"><td class="m">Unseen study</td><td><span class="cell">K = 200</span></td><td><span class="cell hi">0.244</span></td><td><span class="cell hi">0.785</span></td><td><span class="cell">Kumo 0.233 / 0.768</span></td></tr>
+        <tr class="ours"><td class="m">Imputation</td><td><span class="cell">20% held out</span></td><td><span class="cell">0.388</span></td><td><span class="cell">0.826</span></td><td><span class="cell">Kumo 0.388 / 0.827</span></td></tr>
+        <tr class="ours"><td class="m">Unseen screen</td><td><span class="cell">K = 50</span></td><td><span class="cell hi">0.350</span></td><td><span class="cell hi">0.811</span></td><td><span class="cell">Kumo 0.331 / 0.790</span></td></tr>
+        <tr class="ours"><td class="m">Unseen study</td><td><span class="cell">K = 50</span></td><td><span class="cell hi">0.210</span></td><td><span class="cell hi">0.780</span></td><td><span class="cell">Kumo 0.190 / 0.749</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="cap">Mean of five runs. Across the 111 paired comparisons in Figure 4, FuncMap was significantly ahead in 109 and no baseline was significantly ahead. The two exceptions are imputation Spearman &rho;, where FuncMap and Kumo tie (unshaded above), and unseen-screen &rho; at K&nbsp;=&nbsp;10 against kNN. On imputation, Stack and PIE &mdash; both trained on transcriptomes &mdash; fell below the gene-mean baseline.</p>
+  <p class="cap">Mean of five runs. Across the 111 paired comparisons in Figure 4, FuncMap is significantly ahead in 103 after Benjamini&ndash;Hochberg correction and is never significantly outperformed; in the remaining eight it is statistically indistinguishable from the best baseline. Imputation is one of those ties &mdash; Kumo matches FuncMap on both metrics (unshaded above). On imputation, Stack and PIE &mdash; both trained on transcriptomes &mdash; fell below the gene-mean baseline. All values are from the camera-ready source data.</p>
 
-  <p>In the unseen-screen task, FuncMap had the highest mean Spearman &rho; and hit AUROC at every tested anchor count. Its AUROC margin over the next-best method was largest when few genes were revealed (0.763 against 0.710 for CatBoost at K&nbsp;=&nbsp;10) and narrowed as more measurements became available. With 200 measured genes it reached &rho;&nbsp;=&nbsp;0.392 and AUROC&nbsp;=&nbsp;0.829 &mdash; matching its imputation performance despite exclusion of the target screen and its same-readout siblings. A focused screen of a few hundred genes can therefore support prediction across a much larger set of unmeasured perturbations.</p>
+  <p>In the unseen-screen task, FuncMap had the highest mean Spearman &rho; and hit AUROC at every tested anchor count, significantly ahead of every baseline at K&nbsp;=&nbsp;50 on both metrics. Raising the anchor count from 10 to 50 improved both metrics, and with 50 measured genes it reached &rho;&nbsp;=&nbsp;0.350 and AUROC&nbsp;=&nbsp;0.811 despite exclusion of the target screen and its same-readout siblings. A focused screen of a few dozen to a few hundred genes can therefore support prediction across a much larger set of unmeasured perturbations.</p>
 
   </section>
 
@@ -433,16 +440,12 @@ details.fx-src img{width:100%;height:auto;display:block}
   </div>
 
   <p>To test whether that actually works, we needed a genome-wide in&nbsp;vivo screen to check against. <a href="https://doi.org/10.1038/s41586-026-10906-9" target="_blank" rel="noopener">Liu et&nbsp;al.</a> built the first ones in human T&nbsp;cells, and we held their entire study out of training. For each of their four assays FuncMap saw 200 measured genes and predicted effects for roughly <strong>11,200</strong> it had never seen, in a study it had never seen.</p>
-  <p>It ranked enriched hits at a mean AUROC of <strong>0.881</strong>, against 0.767 for the best baseline, and recovered depleted hits at a hit-weighted AUROC of <strong>0.932</strong>. In other words: a 200-gene experiment, extended computationally to the genome, still puts real hits near the top of the list.</p>
+  <p>Without any further supervised fine-tuning it achieved the highest mean performance of any method across all four metrics, including an enriched-hit AUROC of <strong>0.778</strong>, and recovered <strong>19 of 28</strong> confirmed enriched hits in its top decile in a representative run. In other words: a 200-gene experiment, extended computationally to the genome, still puts most real hits near the top of the list.</p>
 
   <div class="fx">
     <div class="fx-h">Held-out study &mdash; Liu 2026, 200 revealed genes per assay</div>
-    <div id="fx-fig6"></div>
-    <p class="fx-cap">Mean of five runs across the four assays. Pick any metric above; FuncMap is red, the strongest baseline is the darker grey bar. Values are read from the published Figure&nbsp;6b. The y axis is scaled to the spread of the bars and does not start at zero; the double slash marks the break and the red bracket gives FuncMap’s margin over the strongest baseline. <em>AssayFormer has no signed-effect output and is absent from the Spearman panel.</em> These are descriptive point estimates from one held-out study, with no cross-study significance implied.</p>
-    <details class="fx-src"><summary>The figure as it appears in the paper</summary>
-      <div class="in"><img src="static/images/fig6.png" alt="Genome-wide in silico prioritization from a limited in vivo anchor screen." loading="lazy">
-      <p class="fx-cap">Panel <b>c</b> of the published figure plots predicted against observed rank for all 44,820 matched gene&ndash;assay observations; 21 of 27 confirmed enriched hits fall in the top predicted decile.</p></div>
-    </details>
+    <img src="static/images/fig6.png" alt="FuncMap extends a focused in vivo screen to genome-wide prediction in a held-out study." style="width:100%;height:auto;display:block" loading="lazy">
+    <p class="fx-cap"><span class="lab">Figure 6.</span> <b>(a)</b> The workflow: roughly 200 genes are measured in a focused in&nbsp;vivo screen and used as anchors for genome-wide prediction. <b>(b)</b> Performance across the four Liu et&nbsp;al. assays using 200 anchors each (10 known enriched hits from other screens and 190 randomly selected genes); means across five runs, error lines show the s.d. FuncMap reaches an enriched-hit AUROC of <b>0.778</b>, Spearman &rho; 0.209, precision@200 0.009 and recall@200 0.308, the highest mean of any method on all four. <b>(c)</b> Genome-wide ranks for the 28 confirmed enriched hits among 11,198 genes, with each hit withheld from the anchors; <b>19 of 28</b> fall in the top decile (7/8, 5/8, 5/8 and 2/4 across the four assays). <b>(d,e)</b> Measured effects against FuncMap percentile rank for the IFN-&gamma; and abundance screens.</p>
   </div>
 
 </section>
@@ -450,17 +453,19 @@ details.fx-src img{width:100%;height:auto;display:block}
 <section id="discussion">
   <h2>What this suggests</h2>
   <p>The ultimate goal of genetic perturbation studies is not simply to understand how genes regulate one another, but to identify interventions that produce meaningful changes in cellular function. In immunotherapy the therapeutic benefit of engineered T&nbsp;cells depends on their ability to proliferate, persist, recognize tumors and eliminate malignant cells. Decades of functional screening have generated extensive experimental evidence, but it remains scattered, with inconsistent annotations and effect conventions that make it hard to integrate.</p>
-  <p>AI agents offer a scalable way to turn that fragmented literature into training data. The T Cell Function Corpus preserves not only perturbation effects but the experimental conditions needed to interpret them &mdash; particularly important for functional screens, where the same gene can behave differently depending on cell type, modality, stimulation and measured phenotype.</p>
+  <p>AI agents offer a scalable way to turn that fragmented literature into training data. The TFuncDB preserves not only perturbation effects but the experimental conditions needed to interpret them &mdash; particularly important for functional screens, where the same gene can behave differently depending on cell type, modality, stimulation and measured phenotype.</p>
   <p>What FuncMap ultimately provides is an estimate of how large a perturbation’s effect will be in a context you have not yet run — a given organism, receptor, modality, selection pressure and readout. That turns it into a design tool rather than only an analysis one: it can rank which genes are worth including in a library, flag which contexts are likely to separate candidates, and tell you where a focused experiment will be most informative. The in&nbsp;vivo case above is one instance of that, but the same logic applies to any screen that is expensive enough to be worth planning carefully.</p>
 </section>
 
 <section id="data">
   <h2>Data and code</h2>
-  <p>The T Cell Function Corpus, the curation schema and FuncMap training and evaluation code are released for research use.</p>
+  <p>The TFuncDB, the curation schema and FuncMap training and evaluation code are released for research use.</p>
   <ul class="plain">
-    <li><strong><a href="explore.html">Browse the corpus online</a></strong> &mdash; search any of the 26,582 genes and see its harmonized effect in every assay that measured it, with the full experimental context.</li>
-    <li><strong><a href="SCHEMA_URL">Metadata schema</a></strong> &mdash; the seven-block schema and direction conventions used by the curation agent.</li>
-    <li><strong><a href="https://github.com/yuncongmao/t-cell-function-corpus">FuncMap</a></strong> &mdash; model code, weights and benchmark reproduction scripts.</li>
+    <li><strong><a href="explore.html">Browse the corpus online</a></strong> &mdash; search any of the 26,580 genes and see its harmonized effect in every assay that measured it, with the full experimental context.</li>
+    <li><strong><a href="paper/funcmap-preprint.pdf#page=2">Metadata schema</a></strong> &mdash; the seven-block schema and direction conventions used by the curation agent.</li>
+    <li><strong><a href="https://huggingface.co/datasets/ymao17/funcmap">Corpus on Hugging Face</a></strong> &mdash; the harmonized gene-level perturbation effects with all seven metadata blocks.</li>
+    <li><strong><a href="https://huggingface.co/ymao17/funcmap">FuncMap weights on Hugging Face</a></strong> &mdash; trained model weights.</li>
+    <li><strong><a href="https://github.com/yuncongmao/t-cell-function-corpus">Code on GitHub</a></strong> &mdash; the multi-agent curation pipeline, the FuncMap implementation and the training and evaluation harness; <a href="https://github.com/yuncongmao/t-cell-function-corpus/tree/main/figures">figure scripts</a> reproduce the analyses reported in the paper.</li>
   </ul>
   <p>Correspondence to <a href="mailto:jamesz@stanford.edu">jamesz@stanford.edu</a> and <a href="mailto:troth@stanford.edu">troth@stanford.edu</a>.</p>
 </section>
@@ -469,13 +474,13 @@ details.fx-src img{width:100%;height:auto;display:block}
   <h2>Citation</h2>
   <div class="cite">
     <button class="cite-copy" id="citeCopy">Copy</button>
-    <pre id="bib">@article{mao2026tcellfunction,
-  title   = {Predicting T-cell Function beyond Transcriptome},
+    <pre id="bib">@article{mao2026tfuncdb,
+  title   = {Predicting T Cell Functions Beyond the Transcriptome},
   author  = {Mao, Yuncong and Dann, Emma and Zou, Jiaru and Zhang, Harrison
-             and Wu, Sean and Hartman, Austin and Choi, Yejin
+             and Wu, Sean and Lee, Bum Seok and Hartman, Austin and Choi, Yejin
              and Marson, Alexander and Roth, Theo and Zou, James},
   year    = {2026},
-  url     = {https://yuncongmao.github.io/t-cell-function-corpus/}
+  url     = {https://yuncongmao.github.io/t-cell-function-corpus-site/}
 }</pre>
   </div>
 </section>
@@ -485,7 +490,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 <img class="seq bottom" src="assets/seq-band.svg" alt="" aria-hidden="true">
 
 <footer class="site-footer">
-  <span>T Cell Function Corpus</span>
+  <span>TFuncDB</span>
   <span>Stanford University &middot; Arc Institute &middot; UCSF</span>
 </footer>
 
@@ -504,12 +509,12 @@ details.fx-src img{width:100%;height:auto;display:block}
   });
 })();
 </script>
-<script src="assets/figs.js?v=1795203227" defer></script>
+<script src="assets/figs.js?v=1796004299" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1795203227';
+  var __EXPECTED_BUILD__ = '1796004299';
   var KEY = '__BUILD_FIGS';
   addEventListener('load', function () {
     setTimeout(function () {

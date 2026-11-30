@@ -1,5 +1,5 @@
-/*build*/window.__BUILD_EXPLORE = '1795203227';
-/* T Cell Function Corpus — gene / assay explorer */
+/*build*/window.__BUILD_EXPLORE = '1796004299';
+/* TFuncDB — gene / assay explorer */
 (function () {
 'use strict';
 
@@ -570,7 +570,7 @@ function drawer(a) {
 'use strict';
 var E = window.__E, S = E.S, $ = E.$, h = E.h;
 var C = { axes: null, cache: {}, X: null, Y: null, pts: [], quad: 'all',
-          thr: 0.15, hl: {}, dpr: 1, view: 'ko', minSig: 2 };
+          thr: 0.15, hl: {}, dpr: 1, view: 'ko', minSig: 2, sigUnit: 'assays' };
 var DEF_X = 'c-proliferation--crisprn', DEF_Y = 'r-t-cell-persistence--crisprn';
 
 window.renderCompare = function () {
@@ -600,8 +600,11 @@ function axisOptions(sel, cur) {
       var o = document.createElement('option');
       o.value = a.id;
       o.textContent = a.label + '  · ' + a.modeLabel + '  · ' +
-        a.assays + ' assay' + (a.assays === 1 ? '' : 's') + ', ' + a.genes.toLocaleString() + ' genes' +
-        (a.nsig ? '' : '  · no FDR');
+        a.assays + ' assay' + (a.assays === 1 ? '' : 's') +
+        (a.studies ? ' from ' + a.studies + ' stud' + (a.studies === 1 ? 'y' : 'ies') : '') +
+        ', ' + a.genes.toLocaleString() + ' genes' +
+        (a.nsig ? '' : '  · no FDR') +
+        (a.faildir ? '  · direction unverified' : '');
       if (a.id === cur) o.selected = true;
       og.appendChild(o);
     });
@@ -625,7 +628,9 @@ function build(p) {
 
   var bar = h('div', 'cmp-bar', p);
   var l1 = h('label', '', bar);
-  l1.appendChild(document.createTextNode('Threshold'));
+  l1.appendChild(document.createTextNode('Min. effect size'));
+  l1.title = 'Genes closer to zero than this on either axis are left uncalled (grey). '
+           + '0 keeps every gene; 0.45 keeps only the most extreme few per cent.';
   var rg = h('input', '', l1); rg.type = 'range'; rg.min = '0'; rg.max = '0.45';
   rg.step = '0.01'; rg.value = String(C.thr);
   var rv = h('span', 'val', l1, C.thr.toFixed(2));
@@ -640,14 +645,31 @@ function build(p) {
   });
   var l3 = h('label', '', bar);
   l3.appendChild(document.createTextNode('Significant in \u2265'));
+  l3.title = 'Counts how much independent evidence calls the gene at FDR < 0.1, '
+           + 'summed over the two axes. Switch between assays and studies: several '
+           + 'assays from one paper are weaker evidence than the same number of papers.';
   var mn = h('input', '', l3); mn.type = 'range'; mn.min = '0'; mn.max = '12'; mn.step = '1';
   mn.value = String(C.minSig);
   var mv = h('span', 'val', l3, C.minSig ? String(C.minSig) : 'any');
+  var us = h('select', 'unit', l3);
+  [['assays', 'assays'], ['studies', 'studies']].forEach(function (o) {
+    var op = document.createElement('option');
+    op.value = o[0]; op.textContent = o[1];
+    if (C.sigUnit === o[0]) op.selected = true;
+    us.appendChild(op);
+  });
+  function capUnit() {
+    mn.max = C.sigUnit === 'studies' ? '8' : '12';
+    if (C.minSig > +mn.max) { C.minSig = +mn.max; mn.value = mn.max; }
+    mv.textContent = C.minSig ? String(C.minSig) : 'any';
+  }
+  capUnit();
   mn.oninput = function () {
     C.minSig = +mn.value;
     mv.textContent = C.minSig ? String(C.minSig) : 'any';
     paint();
   };
+  us.onchange = function () { C.sigUnit = us.value; capUnit(); paint(); };
   var l2 = h('label', '', bar);
   l2.appendChild(document.createTextNode('Highlight'));
   var sq = h('input', '', l2); sq.type = 'search';
@@ -668,7 +690,7 @@ function build(p) {
 
   h('div', '', p).id = 'cmpq';
   var note = h('p', 'cmp-note', p);
-  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>−0.5</b> to <b>+0.5</b> and are directly comparable. <b>Significant in ≥</b> keeps only genes called at FDR &lt; 0.1 in at least that many assays, which is what separates real regulators from genes that rank high by chance. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus’s native convention, where positive means the gene promotes it.';
+  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Genes failing either filter stay grey and are not assigned to a quadrant. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
 
   load('X', DEF_X, true);
   load('Y', DEF_Y);
@@ -693,6 +715,14 @@ function load(ax, id, quiet) {
       cw.textContent = '  · essential-gene controls run the wrong way here — check direction before relying on it';
       cw.style.color = '#b5362b';
       sub.appendChild(cw);
+    }
+    if (a.faildir) {
+      var dw = document.createElement('span');
+      dw.textContent = '  · ' + a.faildir + ' of ' + a.assays + ' assay' +
+        (a.assays === 1 ? '' : 's') + ' could not have their effect direction verified against ' +
+        'an anchor gene — treat the sign with caution';
+      dw.style.color = '#b5362b';
+      sub.appendChild(dw);
     }
     if (!a.nsig) {
       var w = document.createElement('span');
@@ -719,12 +749,16 @@ function join() {
     if (j === undefined) continue;
     C.pts.push({ g: S.genes[gi][0], x: C.X.data.v[j] * sx, y: C.Y.data.v[i] * sy,
                  nx: C.X.data.n[j], ny: C.Y.data.n[i],
-                 sx: (C.X.data.s || [])[j] || 0, sy: (C.Y.data.s || [])[i] || 0 });
+                 sx: (C.X.data.s || [])[j] || 0, sy: (C.Y.data.s || [])[i] || 0,
+                 tx: (C.X.data.ns || [])[j] || 0, ty: (C.Y.data.ns || [])[i] || 0,
+                 dx: (C.X.data.ds || [])[j] || 0, dy: (C.Y.data.ds || [])[i] || 0 });
   }
-  C.maxSx = 0; C.maxSy = 0;
+  C.maxSx = 0; C.maxSy = 0; C.maxDx = 0; C.maxDy = 0;
   C.pts.forEach(function (p) {
     if (p.sx > C.maxSx) C.maxSx = p.sx;
     if (p.sy > C.maxSy) C.maxSy = p.sy;
+    if (p.dx > C.maxDx) C.maxDx = p.dx;
+    if (p.dy > C.maxDy) C.maxDy = p.dy;
   });
   paint();
 }
@@ -743,7 +777,7 @@ var geom = null;
 
 function passN(p) {
   if (!C.minSig) return true;
-  return p.sx + p.sy >= C.minSig;
+  return (C.sigUnit === 'studies' ? p.dx + p.dy : p.sx + p.sy) >= C.minSig;
 }
 function quadOf(p, t) {
   if (!passN(p)) return null;
@@ -896,7 +930,7 @@ function table(box) {
   var rows = rowsNow().slice(0, 60);
   if (!rows.length) {
     h('p', 'loading', box, 'Nothing passes these filters \u2014 try lowering the significance ' +
-      'requirement or the threshold. Axes built from one or two assays cannot reach a high ' +
+      'requirement or the minimum effect size. Axes built from one or two assays cannot reach a high ' +
       'significance count.');
     return;
   }
@@ -905,7 +939,8 @@ function table(box) {
   wrap.style.marginTop = '14px';
   var tb = h('table', 'rows', wrap);
   var tr = h('tr', '', h('thead', '', tb));
-  ['Gene', C.X.meta.label, C.Y.meta.label, 'Assays', 'Signif.'].forEach(function (c, i) {
+  ['Gene', C.X.meta.label, C.Y.meta.label, 'Assays', 'Studies',
+   'Signif. ' + (C.sigUnit === 'studies' ? 'studies' : 'assays')].forEach(function (c, i) {
     var th = h('th', '', tr, c);
     if (i) th.style.textAlign = 'right';
   });
@@ -923,8 +958,11 @@ function table(box) {
       c.style.color = v[0] > 0 ? 'var(--up)' : 'var(--dn)';
     });
     h('td', 'num', r, p.nx + ' / ' + p.ny);
-    var sc = h('td', 'num', r, p.sx + ' / ' + p.sy);
-    if (p.sx + p.sy === 0) sc.style.color = 'var(--ink-4)';
+    h('td', 'num', r, p.tx + ' / ' + p.ty);
+    var us = C.sigUnit === 'studies';
+    var a = us ? p.dx : p.sx, b = us ? p.dy : p.sy;
+    var sc = h('td', 'num', r, a + ' / ' + b);
+    if (a + b === 0) sc.style.color = 'var(--ink-4)';
   });
   if (rowsNow().length > 60)
     h('p', 'tiny', box, 'Showing the 60 strongest of ' + rowsNow().length.toLocaleString() +
@@ -934,10 +972,12 @@ function table(box) {
 function csv() {
   var rows = rowsNow();
   var out = ['gene,' + JSON.stringify(C.X.meta.label) + ',' + JSON.stringify(C.Y.meta.label) +
-             ',assays_x,assays_y,significant_x,significant_y'];
+             ',assays_x,assays_y,studies_x,studies_y,' +
+             'significant_assays_x,significant_assays_y,' +
+             'significant_studies_x,significant_studies_y'];
   rows.forEach(function (p) {
     out.push(p.g + ',' + p.x.toFixed(4) + ',' + p.y.toFixed(4) + ',' + p.nx + ',' + p.ny +
-             ',' + p.sx + ',' + p.sy);
+             ',' + p.tx + ',' + p.ty + ',' + p.sx + ',' + p.sy + ',' + p.dx + ',' + p.dy);
   });
   var blob = new Blob([out.join('\n')], { type: 'text/csv' });
   var a = document.createElement('a');
@@ -966,8 +1006,12 @@ document.addEventListener('mousemove', function (ev) {
   if (!p) { hide(); return; }
   if (!tip) tip = h('div', 'tipbox', document.body);
   tip.innerHTML = '<b>' + p.g + '</b><br>' +
-    '<span class="s">' + C.X.meta.label + '</span> ' + fmt(p.x) + ' <span class="s">(' + p.nx + ' assays)</span><br>' +
-    '<span class="s">' + C.Y.meta.label + '</span> ' + fmt(p.y) + ' <span class="s">(' + p.ny + ' assays)</span>';
+    '<span class="s">' + C.X.meta.label + '</span> ' + fmt(p.x) +
+      ' <span class="s">(' + p.nx + ' assays / ' + p.tx + ' studies; sig. in ' +
+      p.sx + ' / ' + p.dx + ')</span><br>' +
+    '<span class="s">' + C.Y.meta.label + '</span> ' + fmt(p.y) +
+      ' <span class="s">(' + p.ny + ' assays / ' + p.ty + ' studies; sig. in ' +
+      p.sy + ' / ' + p.dy + ')</span>';
   var x = ev.clientX + 14, y = ev.clientY + 14;
   var b = tip.getBoundingClientRect();
   if (x + b.width > innerWidth - 10) x = ev.clientX - b.width - 14;

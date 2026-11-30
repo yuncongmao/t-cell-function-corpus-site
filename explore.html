@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Explore the corpus &middot; T Cell Function Corpus</title>
+<title>Explore the corpus &middot; TFuncDB</title>
 <meta name="description" content="Search 26,582 genes across 182 functional T cell perturbation assays and see how each gene behaves in different experimental contexts.">
 <link rel="icon" href="assets/logos/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,6 +158,7 @@ dl.kv dd{color:var(--ink-2)}
 .cmp-bar input[type=range]{width:110px}
 .cmp-bar input[type=search]{font-size:13px;padding:5px 9px;border:1px solid var(--rule);border-radius:7px;width:190px}
 .cmp-bar .val{font-variant-numeric:tabular-nums;color:var(--ink-2);min-width:30px}
+.cmp-bar select.unit{font-size:11.5px;color:var(--ink-2);border:1px solid var(--rule);border-radius:6px;padding:3px 5px;background:#fff;cursor:pointer}
 .cmp-bar .count{margin-left:auto;font-size:12.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
 .cmp-wrap{position:relative;width:100%}
 .cmp-wrap canvas{display:block;width:100%;border-radius:6px;cursor:crosshair}
@@ -177,7 +178,7 @@ footer.site-footer a:hover{color:var(--ink)}
 <body>
 
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="T Cell Function Corpus, home">
+  <a class="brand" href="index.html" aria-label="TFuncDB, home">
     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-linecap="round">
       <path d="M9.5 3.5C9.5 10.5 22.5 11.5 22.5 16S9.5 21.5 9.5 28.5" stroke="#111113" stroke-width="1.7"/>
       <path d="M22.5 3.5C22.5 10.5 9.5 11.5 9.5 16s13 5.5 13 12.5" stroke="#111113" stroke-width="1.7"/>
@@ -186,7 +187,7 @@ footer.site-footer a:hover{color:var(--ink)}
       <path d="M14.6 20.6h2.8" stroke="#c98a1e" stroke-width="1.7"/>
       <path d="M11.2 24.4h9.6" stroke="#2f6fb5" stroke-width="1.7"/>
     </svg>
-    <span>T Cell Function Corpus</span>
+    <span>TFuncDB</span>
   </a>
   <nav class="top-nav">
     <a href="index.html">Paper site</a>
@@ -223,16 +224,16 @@ footer.site-footer a:hover{color:var(--ink)}
 </div>
 
 <footer class="site-footer">
-  <span>T Cell Function Corpus &middot; data as curated 2026-10-30</span>
+  <span>TFuncDB &middot; data as curated 2026-11-20</span>
   <span><a href="index.html">Paper site</a> &middot; <a href="https://github.com/yuncongmao/t-cell-function-corpus">GitHub</a></span>
 </footer>
 
-<script src="assets/explore.js?v=1795203227" defer></script>
+<script src="assets/explore.js?v=1796004299" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1795203227';
+  var __EXPECTED_BUILD__ = '1796004299';
   var KEY = '__BUILD_EXPLORE';
   addEventListener('load', function () {
     setTimeout(function () {

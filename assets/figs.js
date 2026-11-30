@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_FIGS = '1795203227';
+/*build*/window.__BUILD_FIGS = '1796004299';
 /* Native figures — benchmark explorer reads the paper's Source Data CSVs. */
 (function () {
 'use strict';
@@ -250,11 +250,10 @@ var F = window.__fig, el = F.el, label = F.label, tag = F.tag;
 var SHADE = ['#111113', '#55585f', '#8d9097', '#bcbdc1', '#dedfe1'];
 
 var GROUPS = [
-  { name: 'Species', parts: [['Human', 123, 822304], ['Mouse', 48, 333054], ['Rat', 11, 104467]] },
-  { name: 'Antigen receptor', parts: [['TCR', 118, 886745], ['CAR', 64, 373080]] },
-  { name: 'Perturbation', parts: [['CRISPR knockout', 132, 1057410], ['Knock-in', 30, 3060],
-      ['CRISPR activation', 10, 149984], ['Overexpression', 7, 11799], ['CRISPR interference', 3, 37572]] },
-  { name: 'Library scale', parts: [['Focused', 85, 10593], ['Genome-wide', 63, 1171120], ['Intermediate', 34, 78112]] }
+  { name: 'Species', parts: [['Human', 123, 822242], ['Mouse', 48, 329852], ['Rat', 11, 104467]] },
+  { name: 'Antigen receptor', parts: [['TCR', 118, 883519], ['CAR', 64, 373042]] },
+  { name: 'Perturbation', parts: [['CRISPR knockout', 132, 1054206], ['Knock-in', 30, 3000], ['CRISPR activation', 10, 149984], ['Overexpression', 7, 11799], ['CRISPR interference', 3, 37572]] },
+  { name: 'Library scale', parts: [['Focused', 85, 10522], ['Genome-wide', 63, 1167943], ['Intermediate', 34, 78096]] }
 ];
 
 window.__corpus = function (host) {
@@ -317,7 +316,7 @@ window.__orcs = function (host) {
       if (narrow) label(svg, 0, y, r[1 - 1] && r[0], { size: 11.5, fill: F.INK });
       else label(svg, L - 14, y + 16, r[0], { size: 12.5, fill: F.INK2, anchor: 'end' });
       var x0 = narrow ? 0 : L, yy = narrow ? y + 8 : y;
-      [[r[1], F.RED, 'This corpus'], [r[2], F.BAR, 'BioGRID ORCS']].forEach(function (p, j) {
+      [[r[1], F.RED, 'TFuncDB'], [r[2], F.BAR, 'BioGRID ORCS']].forEach(function (p, j) {
         var w = Math.max(2, p[0] / max * bw);
         var g = el('g', {}, svg);
         el('rect', { x: x0, y: yy + j * 13, width: w, height: 11, rx: 1.5, fill: p[1] }, g);

@@ -158,6 +158,24 @@ dl.kv dd{color:var(--ink-2)}
 .cmp-bar input[type=range]{width:110px}
 .cmp-bar input[type=search]{font-size:13px;padding:5px 9px;border:1px solid var(--rule);border-radius:7px;width:190px}
 .cmp-bar .val{font-variant-numeric:tabular-nums;color:var(--ink-2);min-width:30px}
+.gsum .legend-note{display:block;margin-top:9px;font-size:12px;line-height:1.65;color:var(--ink-4);max-width:70ch}
+.gsum .legend-note b{font-weight:600}
+.gsum .op-solid,.gsum .op-faded{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--up);vertical-align:-1px;margin:0 2px 0 4px}
+.gsum .op-faded{opacity:.42}
+#cmpq th[title]{text-decoration:underline dotted var(--rule);text-underline-offset:3px}
+.cmp-how{margin:14px 0 4px;border:1px solid var(--rule);border-radius:9px;background:#fcfcfb}
+.cmp-how summary{cursor:pointer;padding:11px 14px;font-size:13px;font-weight:500;color:var(--ink-2);list-style:none}
+.cmp-how summary::-webkit-details-marker{display:none}
+.cmp-how summary::before{content:"\25B8";display:inline-block;margin-right:8px;color:var(--ink-4);transition:transform .15s}
+.cmp-how[open] summary::before{transform:rotate(90deg)}
+.cmp-how summary:hover{color:var(--ink)}
+.cmp-how .how-in{padding:2px 16px 14px;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.7;color:var(--ink-3);max-width:76ch}
+.cmp-how .how-in p{margin:11px 0}
+.cmp-how .how-f{margin:10px 0;padding:10px 12px;background:#f4f3ef;border-radius:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.6;color:var(--ink-2);overflow-x:auto;white-space:pre}
+.cmp-how .how-t{border-collapse:collapse;margin:10px 0;font-size:12px;width:100%}
+.cmp-how .how-t td{padding:5px 10px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp-how .how-t td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.cmp-how .how-t td:nth-child(3){color:var(--ink-4)}
 .cmp-bar select.unit{font-size:11.5px;color:var(--ink-2);border:1px solid var(--rule);border-radius:6px;padding:3px 5px;background:#fff;cursor:pointer}
 .cmp-bar .count{margin-left:auto;font-size:12.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
 .cmp-wrap{position:relative;width:100%}
@@ -228,12 +246,12 @@ footer.site-footer a:hover{color:var(--ink)}
   <span><a href="index.html">Paper site</a> &middot; <a href="https://github.com/yuncongmao/t-cell-function-corpus">GitHub</a></span>
 </footer>
 
-<script src="assets/explore.js?v=1796004299" defer></script>
+<script src="assets/explore.js?v=1796005261" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1796004299';
+  var __EXPECTED_BUILD__ = '1796005261';
   var KEY = '__BUILD_EXPLORE';
   addEventListener('load', function () {
     setTimeout(function () {

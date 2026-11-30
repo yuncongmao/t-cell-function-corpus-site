@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_EXPLORE = '1796004299';
+/*build*/window.__BUILD_EXPLORE = '1796005261';
 /* TFuncDB — gene / assay explorer */
 (function () {
 'use strict';
@@ -225,7 +225,15 @@ function render() {
   sum.innerHTML = 'Measured in <b>' + rows.length + '</b> of ' + S.assays.length +
     ' assays, across <b>' + Object.keys(studies).length + '</b> studies. ' +
     '<span class="pill"><i style="background:var(--up)"></i>' + up + ' promote</span> ' +
-    '<span class="pill"><i style="background:var(--dn)"></i>' + dn + ' restrain</span>';
+    '<span class="pill"><i style="background:var(--dn)"></i>' + dn + ' restrain</span>' +
+    '<span class="legend-note">Each dot is one assay. Colour is the direction of the ' +
+    'harmonised effect \u2014 <b style="color:var(--up)">red</b> the gene promotes the ' +
+    'phenotype, <b style="color:var(--dn)">blue</b> it restrains it. ' +
+    '<span class="op-solid"></span> Solid means significant (FDR &lt; 0.1); ' +
+    '<span class="op-faded"></span> faded means not, or no FDR reported \u2014 ' +
+    'most dots in a typical gene are faded. Position is the effect size in log2 fold change, ' +
+    'and the axis is rescaled to <i>this gene\u2019s</i> largest effect, so its range is not ' +
+    'comparable between genes.</span>';
 
   buildFilters(p);
   var vis = visible();
@@ -637,6 +645,12 @@ function build(p) {
   rg.oninput = function () { C.thr = +rg.value; rv.textContent = C.thr.toFixed(2); paint(); };
   var l0 = h('label', '', bar);
   l0.appendChild(document.createTextNode('Show'));
+  l0.title = 'Which direction the axes point. "Gene role" is how the corpus stores effects: '
+           + 'positive means the gene itself promotes the phenotype. "Effect of knocking out" '
+           + 'flips the sign on knockout and CRISPRi axes, so positive means removing the gene '
+           + 'raises the phenotype. CBLB sits at \u22120.45 as a gene role (it suppresses '
+           + 'proliferation) and +0.45 as a knockout effect. CRISPRa and overexpression axes are '
+           + 'identical in both views, since there is no loss of function to invert.';
   var vb = h('div', 'fx-gb', l0);
   [['ko', 'Effect of knocking out'], ['role', 'Gene role']].forEach(function (o) {
     var b = h('button', C.view === o[0] ? 'on' : '', vb, o[1]);
@@ -689,6 +703,52 @@ function build(p) {
   wrap.appendChild(ov);
 
   h('div', '', p).id = 'cmpq';
+  var how = document.createElement('details');
+  how.className = 'cmp-how';
+  how.innerHTML =
+    '<summary>How are two phenotype axes made comparable?</summary>' +
+    '<div class="how-in">' +
+    '<p>Effect sizes cannot be averaged across studies as reported. Two proliferation ' +
+    'knockout screens in this corpus illustrate why: one has a standard deviation of 0.92 ' +
+    'and a median gene at +1.08, the other a standard deviation of 0.12 and a median at 0.00. ' +
+    'A log fold change of \u22120.5 is unremarkable in the first and extreme in the second. ' +
+    'So the corpus converts every measurement to a <b>rank</b>, in three steps.</p>' +
+    '<p><b>1 \u2014 rank within each assay.</b> For a gene scoring <i>x</i> in an assay that ' +
+    'measured <i>N</i> genes:</p>' +
+    '<pre class="how-f">percent_rank(x) = (genes scoring below x) / (N \u2212 1)\n' +
+    'r               = percent_rank(x) \u2212 0.5</pre>' +
+    '<p>This discards the units and keeps only the ordering. Subtracting 0.5 recentres the ' +
+    'result on zero, so the sign says which half of the screen the gene fell in. It corrects ' +
+    'for a screen\u2019s spread <i>and</i> its offset at once.</p>' +
+    '<p><b>2 \u2014 average those ranks</b> across every assay on the axis.</p>' +
+    '<p><b>3 \u2014 rank the averages across genes.</b> This step is easy to overlook but it ' +
+    'is what makes the two axes commensurable. Averaging shrinks values toward zero \u2014 a ' +
+    'gene must come last in <i>every</i> assay to average \u22120.5 \u2014 so after step 2 the ' +
+    'spread collapses (s.d. 0.155 on the proliferation axis, with 83% of genes inside ' +
+    '\u00b10.20). Re-ranking restores an even spread over \u22120.5 to +0.5.</p>' +
+    '<p>CBLB on the proliferation knockout axis, as an example:</p>' +
+    '<table class="how-t"><tbody>' +
+    '<tr><td>raw, 34 assays</td><td>\u22121.638 to +0.767 (mean \u22120.407)</td>' +
+    '<td>34 incompatible scales</td></tr>' +
+    '<tr><td>step 1, wide screen</td><td>raw \u22120.146 \u2192 \u22120.438</td>' +
+    '<td>bottom 6% of that screen</td></tr>' +
+    '<tr><td>step 1, narrow screen</td><td>raw \u22120.895 \u2192 \u22120.500</td>' +
+    '<td>the lowest gene in it</td></tr>' +
+    '<tr><td>step 2</td><td>\u22120.242</td><td>mean position over 34 assays</td></tr>' +
+    '<tr><td><b>step 3</b></td><td><b>\u22120.457</b></td>' +
+    '<td>4.3rd percentile of 26,221 genes</td></tr>' +
+    '</tbody></table>' +
+    '<p>Its two raw scores differ sixfold and disagree about how extreme it is; both ranks put ' +
+    'it near the floor. (Shown as gene role, the stored convention. Under <b>Effect of knocking ' +
+    'out</b> the sign flips to +0.457.)</p>' +
+    '<p>Because every axis ends up uniform on the same interval, a <b>Min. effect size</b> of ' +
+    '0.15 removes the same <i>fraction</i> of genes on an axis built from 34 assays as on one ' +
+    'built from two, and the quadrant box applies an equally strict cut to x and y. The cost is ' +
+    'that ranks are ordinal: a gene that doubles proliferation and one that raises it 10% can ' +
+    'sit next to each other at +0.45. Magnitude is gone, which is why significance is a ' +
+    'separate filter rather than folded into the score.</p>' +
+    '</div>';
+  p.appendChild(how);
   var note = h('p', 'cmp-note', p);
   note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Genes failing either filter stay grey and are not assigned to a quadrant. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
 
@@ -939,10 +999,19 @@ function table(box) {
   wrap.style.marginTop = '14px';
   var tb = h('table', 'rows', wrap);
   var tr = h('tr', '', h('thead', '', tb));
-  ['Gene', C.X.meta.label, C.Y.meta.label, 'Assays', 'Studies',
-   'Signif. ' + (C.sigUnit === 'studies' ? 'studies' : 'assays')].forEach(function (c, i) {
+  var xs = C.X.meta.label, ys = C.Y.meta.label;
+  var TIPS = { 'Assays': 'Assays measuring this gene: ' + xs + ' / ' + ys +
+                 '. A 1 on either side means that coordinate rests on a single experiment.',
+               'Studies': 'Separate publications behind those assays: ' + xs + ' / ' + ys + '.',
+               'Signif.': 'Of those, how many called the gene at FDR < 0.1: ' + xs + ' / ' + ys +
+                 '. This is what the "Significant in \u2265" slider filters on.' };
+  ['Gene', xs, ys, 'Assays (x / y)', 'Studies (x / y)',
+   'Signif. ' + (C.sigUnit === 'studies' ? 'studies' : 'assays') + ' (x / y)'].forEach(function (c, i) {
     var th = h('th', '', tr, c);
     if (i) th.style.textAlign = 'right';
+    var key = c.split(' ')[0].replace(/[^A-Za-z.]/g,'');
+    if (TIPS[key]) { th.title = TIPS[key]; th.style.cursor = 'help'; }
+    else if (i === 1 || i === 2) { th.title = 'Rank-normalised score, \u22120.5 to +0.5.'; }
   });
   var body = h('tbody', '', tb);
   rows.forEach(function (p) {

@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_FIGS = '1796005765';
+/*build*/window.__BUILD_FIGS = '1796006449';
 /* Native figures — benchmark explorer reads the paper's Source Data CSVs. */
 (function () {
 'use strict';
@@ -65,6 +65,16 @@ window.__fig = { el: el, label: label, tag: tag, fmt: fmt, fmtQ: fmtQ, fetchSet:
 /* ── benchmark explorer ─────────────────────────────────────── */
 (function () {
 'use strict';
+/* 95% CI of the mean over runs: t(0.975, n-1) * sd / sqrt(n). sd_over_runs is the
+   sample s.d. (ddof 1) across runs, so this is an interval on the run-to-run mean.
+   It is not the study-bootstrap interval, which belongs to the paired difference. */
+var TCRIT = { 1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447,
+              7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228 };
+function ciHalf(sd, n) {
+  if (!(sd > 0) || !(n > 1)) return 0;
+  var t = TCRIT[n - 1] || 1.96;
+  return t * sd / Math.sqrt(n);
+}
 var F = window.__fig, el = F.el, label = F.label, tag = F.tag;
 
 var NAME = { gene_mean: 'Gene mean', knn: 'kNN', svd: 'SVD', stack_frozen: 'Stack',
@@ -116,8 +126,10 @@ window.__bench = function (host, data, cfg) {
     var key = [st.task, setting, st.metric, cfg.dirs ? st.dir : ''].join('|');
     return (O[key] || []).map(function (r) {
       var d = D[key + '|' + r.arm];
-      return { arm: r.arm, mean: +r.mean_over_runs, sd: +r.sd_over_runs,
-        runs: R[key + '|' + r.arm] || [], d: d };
+      var runs = R[key + '|' + r.arm] || [];
+      var sd = +r.sd_over_runs, nr = +r.n_runs || runs.length || 5;
+      return { arm: r.arm, mean: +r.mean_over_runs, sd: sd, nRuns: nr,
+        ci: ciHalf(sd, nr), runs: runs, d: d };
     }).sort(function (a, b) { return b.mean - a.mean; });
   }
   function draw() { controls(); render(plot, note, rows(), st, cfg); }
@@ -144,7 +156,7 @@ function render(plot, note, rs, st, cfg) {
   var isA = /auroc|auc/i.test(st.metric);
   var vals = [];
   rs.forEach(function (r) {
-    vals.push(r.mean + r.sd, r.mean - r.sd);
+    vals.push(r.mean + r.ci, r.mean - r.ci);
     r.runs.forEach(function (v) { vals.push(v); });
   });
   var hi = Math.max.apply(null, vals), lo = Math.min.apply(null, vals);
@@ -181,10 +193,10 @@ function render(plot, note, rs, st, cfg) {
     var w = Math.min(bw - 9, 40);
     el('rect', { x: cx - w / 2, y: Y(r.mean), width: w, height: Math.max(1, Y(base) - Y(r.mean)), rx: 2,
       fill: me ? F.RED : (r === best ? F.BAR2 : F.BAR) }, g);
-    if (r.sd > 0) {
-      el('line', { x1: cx, x2: cx, y1: Y(r.mean - r.sd), y2: Y(r.mean + r.sd),
+    if (r.ci > 0) {
+      el('line', { x1: cx, x2: cx, y1: Y(r.mean - r.ci), y2: Y(r.mean + r.ci),
         stroke: me ? '#5d1b14' : F.INK3, 'stroke-width': 1.1 }, g);
-      [r.mean - r.sd, r.mean + r.sd].forEach(function (v) {
+      [r.mean - r.ci, r.mean + r.ci].forEach(function (v) {
         el('line', { x1: cx - 3.5, x2: cx + 3.5, y1: Y(v), y2: Y(v), stroke: me ? '#5d1b14' : F.INK3, 'stroke-width': 1.1 }, g);
       });
     }
@@ -194,11 +206,11 @@ function render(plot, note, rs, st, cfg) {
     });
     // significance star: FuncMap significantly ahead of this baseline
     if (r.d && r.d.significant === 'True' && +r.d.diff > 0) {
-      label(g, cx, Y(r.mean + r.sd) - 7, '\u2605', { size: 10, anchor: 'middle', fill: F.INK3 });
+      label(g, cx, Y(r.mean + r.ci) - 7, '\u2605', { size: 10, anchor: 'middle', fill: F.INK3 });
     } else if (r.d && r.d.significant_against === 'True') {
-      label(g, cx, Y(r.mean + r.sd) - 7, '\u25b2', { size: 9, anchor: 'middle', fill: '#2f6fb5' });
+      label(g, cx, Y(r.mean + r.ci) - 7, '\u25b2', { size: 9, anchor: 'middle', fill: '#2f6fb5' });
     }
-    if (me) label(g, cx, Y(r.mean + r.sd) - 7, F.fmt(r.mean), { size: 11.5, anchor: 'middle', weight: 600, fill: F.INK });
+    if (me) label(g, cx, Y(r.mean + r.ci) - 7, F.fmt(r.mean), { size: 11.5, anchor: 'middle', weight: 600, fill: F.INK });
     var lb = label(g, cx, H - B + 14, NAME[r.arm] || r.arm,
       { size: narrow ? 10 : 11, anchor: 'end', fill: me ? F.INK : F.INK3, weight: me ? 600 : 400 });
     lb.setAttribute('transform', 'rotate(-40 ' + cx + ' ' + (H - B + 14) + ')');
@@ -228,7 +240,9 @@ function say(note, r, best, st, cfg) {
   note.innerHTML = '';
   var n = NAME[r.arm] || r.arm;
   var head = F.tag('span', 'fx-k', note, n);
-  F.tag('span', 'fx-s', note, ' · ' + KIND[r.arm] + ' · ' + F.fmt(r.mean) + ' ± ' + F.fmt(r.sd) + ' s.d. over 5 runs');
+  F.tag('span', 'fx-s', note, ' · ' + KIND[r.arm] + ' · ' + F.fmt(r.mean) +
+    ', 95% CI ' + F.fmt(r.mean - r.ci) + ' to ' + F.fmt(r.mean + r.ci) +
+    ' (mean over ' + r.nRuns + ' runs; s.d. ' + F.fmt(r.sd) + ')');
   if (r.d) {
     var ahead = +r.d.diff > 0;
     var s = document.createElement('div');

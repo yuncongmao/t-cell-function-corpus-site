@@ -306,7 +306,6 @@ details.fx-src img{width:100%;height:auto;display:block}
     <span class="au"><a class="au-name" href="https://www.james-zou.com/" target="_blank" rel="noopener">James Zou</a><sup>1,*</sup></span>
   </p>
   <details class="affil-d"><summary>Affiliations</summary><ul class="affil-list"><li><sup>1</sup>Department of Biomedical Data Science, Stanford School of Medicine</li><li><sup>2</sup>Arc Institute, Palo Alto</li><li><sup>3</sup>Department of Computer Science, Stanford University</li><li><sup>4</sup>Department of Genetics, Stanford School of Medicine</li><li><sup>5</sup>Department of Genetics, University of California San Francisco</li><li><sup>6</sup>Stanford Center for Cancer Cell Therapy</li><li><sup>7</sup>Department of Pathology, Stanford School of Medicine</li></ul><p class="corr-note"><sup>†</sup>These authors contributed equally &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding authors</p></details>
-  <p class="date">Preprint &middot; 2026</p>
   <p class="hero-links">
     <!-- RELEASE: swap paper/funcmap-preprint.pdf -> arXiv URL (2 places, both marked) -->
     <a class="hero-link" href="paper/funcmap-preprint.pdf" rel="noopener"><img src="assets/logos/arxiv.svg" alt="arXiv" class="arxiv"><span>Paper</span></a>
@@ -452,9 +451,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 
 <section id="discussion">
   <h2>What this suggests</h2>
-  <p>The ultimate goal of genetic perturbation studies is not simply to understand how genes regulate one another, but to identify interventions that produce meaningful changes in cellular function. In immunotherapy the therapeutic benefit of engineered T&nbsp;cells depends on their ability to proliferate, persist, recognize tumors and eliminate malignant cells. Decades of functional screening have generated extensive experimental evidence, but it remains scattered, with inconsistent annotations and effect conventions that make it hard to integrate.</p>
-  <p>AI agents offer a scalable way to turn that fragmented literature into training data. The TFuncDB preserves not only perturbation effects but the experimental conditions needed to interpret them &mdash; particularly important for functional screens, where the same gene can behave differently depending on cell type, modality, stimulation and measured phenotype.</p>
-  <p>What FuncMap ultimately provides is an estimate of how large a perturbation’s effect will be in a context you have not yet run — a given organism, receptor, modality, selection pressure and readout. That turns it into a design tool rather than only an analysis one: it can rank which genes are worth including in a library, flag which contexts are likely to separate candidates, and tell you where a focused experiment will be most informative. The in&nbsp;vivo case above is one instance of that, but the same logic applies to any screen that is expensive enough to be worth planning carefully.</p>
+  <p>This study suggests that knowledge accumulated across diverse functional perturbation screens can be leveraged to predict how genetic interventions alter T&nbsp;cell function in new experimental contexts. By integrating functional screening data through AI-assisted curation and developing a context-aware predictive model, we demonstrate the potential to extend experimentally measured perturbations to genome-wide predictions, even in complex in&nbsp;vivo settings. More broadly, this work highlights an opportunity to move beyond transcriptome-centric virtual cells toward function-oriented virtual cells that directly guide biological discovery, experimental design and therapeutic cellular engineering.</p>
 </section>
 
 <section id="data">
@@ -509,12 +506,12 @@ details.fx-src img{width:100%;height:auto;display:block}
   });
 })();
 </script>
-<script src="assets/figs.js?v=1796166690" defer></script>
+<script src="assets/figs.js?v=1796168479" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1796166690';
+  var __EXPECTED_BUILD__ = '1796168479';
   var KEY = '__BUILD_FIGS';
   addEventListener('load', function () {
     setTimeout(function () {

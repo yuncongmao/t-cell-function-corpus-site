@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_FIGS = '1796006449';
+/*build*/window.__BUILD_FIGS = '1796154953';
 /* Native figures — benchmark explorer reads the paper's Source Data CSVs. */
 (function () {
 'use strict';
@@ -313,32 +313,49 @@ window.__corpus = function (host) {
 };
 
 /* ── corpus vs BioGRID ORCS ─────────────────────────────────── */
-var ORCS = [['Primary T-cell publications', 37, 7], ['Screens', 113, 15],
-  ['Assay instances in shared studies', 34, 22], ['Metadata dimensions', 33, 16],
-  ['Phenotype readouts, shared screens', 9, 2]];
+var ORCS = [
+  ['Primary T-cell publications', 38, [['BioGRID ORCS', 7], ['FITdb', 26], ['TCPGdb', 18]]],
+  ['Functional screens', 113, [['BioGRID ORCS', 15], ['FITdb', 36], ['TCPGdb', 25]]],
+  ['Metadata dimensions (of 36)', 33, [['BioGRID ORCS', 16], ['FITdb', 22], ['TCPGdb', 12]]]
+];
+var ORCS_COL = ['#8d7fa6', '#2f9fb5', '#8fd3c3'];
 
 window.__orcs = function (host) {
   function draw() {
     var W = Math.max(300, Math.min(host.clientWidth || 680, 920));
-    var narrow = W < 560, L = narrow ? 0 : 230, rowH = narrow ? 56 : 44;
-    var H = ORCS.length * rowH + 10;
+    var narrow = W < 620, L = narrow ? 0 : 212, rowH = narrow ? 104 : 86;
+    var H = ORCS.length * rowH + 30;
     host.innerHTML = '';
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', style: 'display:block' }, host);
-    var max = 113, right = 54, bw = W - (narrow ? 0 : L) - right;
+    var right = 62, x0 = narrow ? 0 : L, bw = W - x0 - right;
+    label(svg, W - 2, 12, 'Fold more', { size: 10.5, anchor: 'end', fill: F.INK3 });
+    label(svg, W - 2, 24, 'in TFuncDB', { size: 10.5, anchor: 'end', fill: F.INK3 });
     ORCS.forEach(function (r, i) {
-      var y = i * rowH + (narrow ? 14 : 8);
-      if (narrow) label(svg, 0, y, r[1 - 1] && r[0], { size: 11.5, fill: F.INK });
-      else label(svg, L - 14, y + 16, r[0], { size: 12.5, fill: F.INK2, anchor: 'end' });
-      var x0 = narrow ? 0 : L, yy = narrow ? y + 8 : y;
-      [[r[1], F.RED, 'TFuncDB'], [r[2], F.BAR, 'BioGRID ORCS']].forEach(function (p, j) {
-        var w = Math.max(2, p[0] / max * bw);
+      var y = i * rowH + 34, mine = r[1], others = r[2];
+      var max = mine;
+      others.forEach(function (o) { if (o[1] > max) max = o[1]; });
+      if (narrow) label(svg, 0, y - 6, r[0], { size: 11.5, fill: F.INK });
+      else label(svg, L - 14, y + 26, r[0], { size: 12.5, fill: F.INK2, anchor: 'end' });
+      var rows = [['TFuncDB', mine, F.RED]].concat(others.map(function (o, j) {
+        return [o[0], o[1], ORCS_COL[j]];
+      }));
+      rows.forEach(function (p, j) {
+        var yy = y + j * 16, w = Math.max(2, p[1] / max * bw);
         var g = el('g', {}, svg);
-        el('rect', { x: x0, y: yy + j * 13, width: w, height: 11, rx: 1.5, fill: p[1] }, g);
-        label(g, x0 + w + 6, yy + j * 13 + 9.5, String(p[0]), { size: 11, fill: j ? F.INK3 : F.INK });
-        var t = el('title', {}, g); t.textContent = p[2] + ': ' + p[0];
+        el('rect', { x: x0, y: yy, width: w, height: 13, rx: 1.5, fill: p[2] }, g);
+        label(g, x0 + w + 6, yy + 10.5, String(p[1]), { size: 11, fill: j ? F.INK3 : F.INK });
+        var t = el('title', {}, g); t.textContent = p[0] + ': ' + p[1];
+        if (j) label(svg, W - 2, yy + 10.5, (mine / p[1]).toFixed(1) + '\u00d7',
+          { size: 11, anchor: 'end', fill: F.INK3 });
       });
-      label(svg, W - 2, yy + 16, (r[1] / r[2]).toFixed(1) + '×', { size: 12, anchor: 'end', weight: 600, fill: F.INK });
     });
+    var lg = el('g', {}, svg), lx = x0;
+    [['TFuncDB', F.RED]].concat(ORCS[0][2].map(function (o, j) { return [o[0], ORCS_COL[j]]; }))
+      .forEach(function (p) {
+        el('rect', { x: lx, y: H - 13, width: 9, height: 9, rx: 1.5, fill: p[1] }, lg);
+        label(lg, lx + 13, H - 5, p[0], { size: 11, fill: F.INK3 });
+        lx += 13 + p[0].length * 6.1 + 16;
+      });
   }
   draw();
   addEventListener('resize', draw);
@@ -353,7 +370,7 @@ var STEPS = [
   ['Curated library', '~200 genes', 'chosen by hand for an in vivo screen'],
   ['In vivo screen', 'tumor-bearing mice', 'measure the effect of every gene in the library'],
   ['FuncMap', '200 anchors', 'measured genes anchor a genome-wide in silico screen'],
-  ['Genome-wide', '~11,200 genes', 'predicted effects for every unmeasured gene'],
+  ['Genome-wide', '~18,700 genes', 'predicted effects for every unmeasured gene'],
   ['Wet lab', 'top candidates', 'hits passing prespecified thresholds tested next']
 ];
 

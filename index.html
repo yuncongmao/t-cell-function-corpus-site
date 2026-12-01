@@ -245,8 +245,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 .insts .l-stanford{height:42px}
 .insts .l-arc{height:32px}
 .insts .l-ucsf{height:23px}
-.insts .l-biohub{height:26px}
-@media(max-width:560px){.insts{gap:12px 22px}.insts .l-stanford{height:33px}.insts .l-arc{height:26px}.insts .l-ucsf{height:18px}.insts .l-biohub{height:20px}}
+@media(max-width:560px){.insts{gap:12px 22px}.insts .l-stanford{height:33px}.insts .l-arc{height:26px}.insts .l-ucsf{height:18px}}
 
 .flow-v{display:grid;gap:8px}
 .flow-step{display:grid;grid-template-columns:26px 1fr;gap:11px;border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:#fff}
@@ -291,7 +290,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 <img class="seq top" src="assets/seq-band.svg" alt="" aria-hidden="true">
 
 <header class="hero">
-  <p class="insts"><img src="assets/logos/stanford.png" alt="Stanford University" class="l-stanford"><img src="assets/logos/arc.png" alt="Arc Institute" class="l-arc"><img src="assets/logos/ucsf.png" alt="UCSF" class="l-ucsf"><img src="assets/logos/biohub.png" alt="Chan Zuckerberg Biohub" class="l-biohub"></p>
+  <p class="insts"><img src="assets/logos/stanford.png" alt="Stanford University" class="l-stanford"><img src="assets/logos/arc.png" alt="Arc Institute" class="l-arc"><img src="assets/logos/ucsf.png" alt="UCSF" class="l-ucsf"></p>
   <h1>Predicting T Cell Functions Beyond the Transcriptome</h1>
   <p class="byline">
     <span class="au"><a class="au-name" href="https://yuncongtobymao.com/" target="_blank" rel="noopener">Yuncong Mao</a><sup>1,2,3,&dagger;</sup><span class="sep">,</span></span>
@@ -304,9 +303,9 @@ details.fx-src img{width:100%;height:auto;display:block}
     <span class="au"><a class="au-name" href="#">Yejin Choi</a><sup>3</sup><span class="sep">,</span></span>
     <span class="au"><a class="au-name" href="#">Alexander Marson</a><sup>5</sup><span class="sep">,</span></span>
     <span class="au"><a class="au-name" href="#">Theo Roth</a><sup>2,7,*</sup><span class="sep">,</span></span>
-    <span class="au"><a class="au-name" href="https://www.james-zou.com/" target="_blank" rel="noopener">James Zou</a><sup>1,8,*</sup></span>
+    <span class="au"><a class="au-name" href="https://www.james-zou.com/" target="_blank" rel="noopener">James Zou</a><sup>1,*</sup></span>
   </p>
-  <details class="affil-d"><summary>Affiliations</summary><ul class="affil-list"><li><sup>1</sup>Department of Biomedical Data Science, Stanford School of Medicine</li><li><sup>2</sup>Arc Institute, Palo Alto</li><li><sup>3</sup>Department of Computer Science, Stanford University</li><li><sup>4</sup>Department of Genetics, Stanford School of Medicine</li><li><sup>5</sup>Department of Genetics, University of California San Francisco</li><li><sup>6</sup>Stanford Center for Cancer Cell Therapy</li><li><sup>7</sup>Department of Pathology, Stanford School of Medicine</li><li><sup>8</sup>Chan Zuckerberg Biohub, San Francisco</li></ul><p class="corr-note"><sup>†</sup>These authors contributed equally &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding authors</p></details>
+  <details class="affil-d"><summary>Affiliations</summary><ul class="affil-list"><li><sup>1</sup>Department of Biomedical Data Science, Stanford School of Medicine</li><li><sup>2</sup>Arc Institute, Palo Alto</li><li><sup>3</sup>Department of Computer Science, Stanford University</li><li><sup>4</sup>Department of Genetics, Stanford School of Medicine</li><li><sup>5</sup>Department of Genetics, University of California San Francisco</li><li><sup>6</sup>Stanford Center for Cancer Cell Therapy</li><li><sup>7</sup>Department of Pathology, Stanford School of Medicine</li></ul><p class="corr-note"><sup>†</sup>These authors contributed equally &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding authors</p></details>
   <p class="date">Preprint &middot; 2026</p>
   <p class="hero-links">
     <!-- RELEASE: swap paper/funcmap-preprint.pdf -> arXiv URL (2 places, both marked) -->
@@ -328,7 +327,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 </section>
 
 <section id="corpus">
-  <h2>A standardized atlas of functional screens</h2>
+  <h2>The most comprehensively annotated atlas of functional screens</h2>
   <p>Conventional screening repositories organize genes, hit lists and broad phenotype annotations. Our framework instead represents each perturbation measurement through seven interconnected metadata blocks: <em>target</em>, <em>cellular system</em>, <em>intervention</em>, <em>assay</em>, <em>phenotype</em>, <em>effect</em> and <em>screen</em>.</p>
   <p>Because functional T&nbsp;cell responses depend strongly on experimental context, the assay block captures stimulation conditions, timing of stimulation and harvest, culture environment, and the selection pressure applied during the experiment &mdash; distinguishing acute anti-CD3/CD28 activation from repeated stimulation, tumor co-culture, in&nbsp;vivo tumor challenge and immunosuppressive conditions. The effect block preserves the reported effect size, statistical significance, reference-control definition and analysis method, together with a standardized direction convention for whether a perturbation increases or decreases the measured phenotype.</p>
 
@@ -349,13 +348,13 @@ details.fx-src img{width:100%;height:auto;display:block}
   <p>These outcomes were interrogated under diverse conditions &mdash; tumor challenge (45 assays), marker-based sorting (44), chronic stimulation (28), proliferation-based selection (26), in&nbsp;vivo trafficking (12), activation (8), infection (8) and immunosuppression (6). Preserving those contexts alongside the readouts is what distinguishes proliferation under acute activation from sustained expansion or persistence during repeated antigen exposure.</p>
 
   <div class="update-note">
-    <p><b>Compared with BioGRID ORCS.</b> Among 37 PubMed-indexed publications, 30 studies and roughly 94 screens were absent from ORCS, which also lacked 12 of 34 measured readouts from overlapping studies &mdash; including eight in&nbsp;vivo tumor and spleen readouts.</p>
-    <p>Our corpus captures 33 metadata dimensions against 16, and across 25 shared screens distinguishes nine specific functional readouts (IL-2, IFN-&gamma; and TNF production among them) where ORCS has two broad categories. Where the two overlap, quantitative effects agree essentially perfectly: Spearman &rho;&nbsp;&ge;&nbsp;0.9999 in 25 of 25 screens.</p>
+    <p><b>Compared with existing resources.</b> TFuncDB was benchmarked against three perturbation screening resources &mdash; BioGRID ORCS, FITdb and TCPGdb. It provides the broadest primary T&nbsp;cell coverage and the richest experimental metadata, capturing <b>33 of 36 compared metadata dimensions</b> against at most 22 in the others.</p>
+    <p>TFuncDB holds 38 primary T&nbsp;cell publications against 7, 26 and 18, and 113 functional screens against 15, 36 and 25. Shared perturbation measurements agree essentially perfectly &mdash; Spearman&nbsp;&rho;&nbsp;&ge;&nbsp;0.9999, and &rho;&nbsp;=&nbsp;1.000 for the five FITdb studies that distribute gene-level tables &mdash; so the added coverage does not come at the cost of fidelity to the original data.</p>
   </div>
 
   <div class="fx">
     <div id="fx-orcs"></div>
-    <p class="fx-cap">Coverage against <b>BioGRID ORCS</b>, the largest existing screen repository. Red is this corpus; grey is ORCS; the right-hand figure is the ratio.</p>
+    <p class="fx-cap">Coverage against <b>BioGRID ORCS</b> (v2.0.18), <b>FITdb</b> and <b>TCPGdb</b>. Screens are counted on a single definition &mdash; one perturbation library, one cellular system, one intervention method &mdash; so FITdb and TCPGdb entries were split or merged to match; metadata dimensions are counted out of 36 compared fields, credited if readable from any field including free text. Of 25 ORCS screens in shared publications, 24 matched a TFuncDB assay at Spearman&nbsp;&rho;&nbsp;&ge;&nbsp;0.9999 across 483&ndash;18,092 shared genes.</p>
   </div>
 </section>
 
@@ -394,7 +393,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 
 <section id="results">
   <h2>Results</h2>
-  <p>We benchmarked FuncMap against baselines spanning three approaches: a statistical gene-mean baseline, conventional machine learning (k-nearest neighbors, SVD), single-cell foundation models (Stack, PIE), gradient boosting fitted within each screen (CatBoost), a transformer trained on our corpus (AssayFormer) and pretrained tabular foundation models used frozen (TabICL, Kumo). Performance is assessed by Spearman correlation between predicted and measured gene effects, and AUROC for distinguishing significant functional hits. Every setting was run five times, with a new seed and a new draw of revealed genes or folds each time.</p>
+  <p>Of the 182 assays in TFuncDB, 146 from 33 publications met the criteria for model training, of which 108 from 31 publications were eligible for benchmark evaluation. We benchmarked FuncMap against baselines spanning three approaches: a statistical gene-mean baseline, conventional machine learning (k-nearest neighbors, SVD), single-cell foundation models (Stack, PIE), gradient boosting fitted within each screen (CatBoost), a transformer trained on our corpus (AssayFormer) and pretrained tabular foundation models used frozen (TabICL, Kumo). Performance is assessed by Spearman correlation between predicted and measured gene effects, and AUROC for distinguishing significant functional hits. Every setting was run five times, with a new seed and a new draw of revealed genes or folds each time.</p>
 
   <h3>The headline result</h3>
   <p>The test that matters is not whether a model can fill gaps in a screen it has already seen, but whether it transfers to an experiment it has not. So we evaluated in three settings of increasing difficulty: <em>imputation</em> (recover held-out genes inside a partially observed screen), <em>unseen screen</em> (only K measured genes revealed, with sibling readouts from the same study removed), and <em>unseen study</em> (the whole publication excluded).</p>
@@ -440,13 +439,13 @@ details.fx-src img{width:100%;height:auto;display:block}
     <p class="fx-cap">A ~200-gene library is tested in&nbsp;vivo; its measured effects anchor a genome-wide in silico screen, and only the top predictions go back to the bench.</p>
   </div>
 
-  <p>To test whether that actually works, we needed a genome-wide in&nbsp;vivo screen to check against. <a href="https://doi.org/10.1038/s41586-026-10906-9" target="_blank" rel="noopener">Liu et&nbsp;al.</a> built the first ones in human T&nbsp;cells, and we held their entire study out of training. For each of their four assays FuncMap saw 200 measured genes and predicted effects for roughly <strong>11,200</strong> it had never seen, in a study it had never seen.</p>
-  <p>Without any further supervised fine-tuning it achieved the highest mean performance of any method across all four metrics, including an enriched-hit AUROC of <strong>0.778</strong>, and recovered <strong>19 of 28</strong> confirmed enriched hits in its top decile in a representative run. In other words: a 200-gene experiment, extended computationally to the genome, still puts most real hits near the top of the list.</p>
+  <p>To test whether that actually works, we needed a genome-wide in&nbsp;vivo screen to check against. <a href="https://doi.org/10.1038/s41586-026-10906-9" target="_blank" rel="noopener">Liu et&nbsp;al.</a> built the first ones in human T&nbsp;cells, and we held their entire study out of training. For each of their three primary assays FuncMap saw 200 measured genes and predicted effects for the remaining <strong>18,712</strong>, in a study it had never seen.</p>
+  <p>Without any further supervised fine-tuning it achieved the highest mean performance of any method across all four metrics, including a mean enriched-hit AUROC of <strong>0.757&nbsp;&plusmn;&nbsp;0.041</strong> against 0.668&nbsp;&plusmn;&nbsp;0.035 for the next best method. Across five runs it placed a mean of <strong>15.4&nbsp;&plusmn;&nbsp;1.5 of the 27</strong> confirmed enriched hits in its top decile (57%) and <strong>10.2&nbsp;&plusmn;&nbsp;1.5</strong> in its top percentile (38%), against 2.7 and 0.27 expected by chance, with the median hit at the 96.1st percentile. In other words: a 200-gene experiment, extended computationally to the genome, still puts most real hits near the top of the list.</p>
 
   <div class="fx">
     <div class="fx-h">Held-out study &mdash; Liu 2026, 200 revealed genes per assay</div>
     <img src="static/images/fig6.png" alt="FuncMap extends a focused in vivo screen to genome-wide prediction in a held-out study." style="width:100%;height:auto;display:block" loading="lazy">
-    <p class="fx-cap"><span class="lab">Figure 6.</span> <b>(a)</b> The workflow: roughly 200 genes are measured in a focused in&nbsp;vivo screen and used as anchors for genome-wide prediction. <b>(b)</b> Performance across the four Liu et&nbsp;al. assays using 200 anchors each (10 known enriched hits from other screens and 190 randomly selected genes); means across five runs, error lines show the s.d. FuncMap reaches an enriched-hit AUROC of <b>0.778</b>, Spearman &rho; 0.209, precision@200 0.009 and recall@200 0.308, the highest mean of any method on all four. <b>(c)</b> Genome-wide ranks for the 28 confirmed enriched hits among 11,198 genes, with each hit withheld from the anchors; <b>19 of 28</b> fall in the top decile (7/8, 5/8, 5/8 and 2/4 across the four assays). <b>(d,e)</b> Measured effects against FuncMap percentile rank for the IFN-&gamma; and abundance screens.</p>
+    <p class="fx-cap"><span class="lab">Figure 6.</span> <b>(a)</b> The workflow: roughly 200 genes are measured in a focused in&nbsp;vivo screen and used as anchors for genome-wide prediction. <b>(b)</b> Performance across the three primary Liu et&nbsp;al. assays using 200 anchors each (10 known enriched hits and 190 randomly selected genes); means across five runs, error bars show the s.d., and the best method is outlined. FuncMap reaches a mean enriched-hit AUROC of <b>0.757&nbsp;&plusmn;&nbsp;0.041</b>, Spearman&nbsp;&rho; 0.242, precision@200 0.009 and recall@200 0.266, the highest mean on all four. <b>(c)</b> Genome-wide ranks of the 27 confirmed enriched hits (log<sub>2</sub> fold change &gt; 0.3, FDR &lt; 0.1) among 18,912 genes in a representative run, with each hit withheld from the anchors. Shading marks the top 1% and 1&ndash;10%. In this run <b>17 of 27</b> fall in the top decile &mdash; 7 of 10 for IFN-&gamma;, 5 of 9 for tumor abundance and 5 of 8 for spleen abundance. Across five runs <b>15.4&nbsp;&plusmn;&nbsp;1.5</b> rank in the top 10% and <b>10.2&nbsp;&plusmn;&nbsp;1.5</b> in the top 1%. <b>(d,e)</b> Measured effects against FuncMap percentile rank for the IFN-&gamma; and abundance screens.</p>
   </div>
 
 </section>
@@ -510,12 +509,12 @@ details.fx-src img{width:100%;height:auto;display:block}
   });
 })();
 </script>
-<script src="assets/figs.js?v=1796006449" defer></script>
+<script src="assets/figs.js?v=1796154953" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1796006449';
+  var __EXPECTED_BUILD__ = '1796154953';
   var KEY = '__BUILD_FIGS';
   addEventListener('load', function () {
     setTimeout(function () {

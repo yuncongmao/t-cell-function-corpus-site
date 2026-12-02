@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_FIGS = '1796235330';
+/*build*/window.__BUILD_FIGS = '1796238790';
 /* Native figures — benchmark explorer reads the paper's Source Data CSVs. */
 (function () {
 'use strict';

@@ -56,7 +56,8 @@ button,input,select{font:inherit;color:inherit}
 .ac div:hover,.ac div.sel{background:var(--tint)}
 .ac .n{color:var(--ink-4);font-size:12.5px;font-variant-numeric:tabular-nums}
 .ac mark{background:none;color:var(--a);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:10px;align-items:center}
+.chips span{min-width:58px;text-align:right}
 .chips span{font-size:12px;color:var(--ink-4)}
 .chips button{font-size:12.5px;padding:4px 11px;border:1px solid var(--rule);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink-2)}
 .chips button:hover{border-color:var(--ink-4);color:var(--ink)}
@@ -220,14 +221,14 @@ footer.site-footer a:hover{color:var(--ink)}
     <h1>Explore the corpus</h1>
     <p class="sub">How does a gene behave across different T&nbsp;cell screens? Search <b id="ngenes">26,582</b> genes measured across <b>182</b> functional assays from <b>38</b> studies.</p>
     <div class="searchbox">
-      <input id="q" type="search" placeholder="Search a gene — PDCD1, TOX, BATF, Regnase-1&hellip;" autocomplete="off" spellcheck="false" aria-label="Search genes">
+      <input id="q" type="search" placeholder="Search a gene — CBLB, ZAP70, TOX, Regnase-1&hellip;" autocomplete="off" spellcheck="false" aria-label="Search genes">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
       <div class="ac hide" id="ac"></div>
     </div>
-    <div class="chips"><span>Try</span>
-      <button data-g="PDCD1">PDCD1</button><button data-g="TOX">TOX</button>
-      <button data-g="BATF">BATF</button><button data-g="RASA2">RASA2</button>
-      <button data-g="ZC3H12A">ZC3H12A</button><button data-g="CBLB">CBLB</button></div>
+    <div class="chips"><span title="Knocking these out improves T cell function">Brakes</span>
+      <button data-g="CBLB">CBLB</button><button data-g="SOCS1">SOCS1</button><button data-g="PTPN2">PTPN2</button><button data-g="RASA2">RASA2</button><button data-g="ZC3H12A">ZC3H12A</button><button data-g="TOX">TOX</button><button data-g="PDCD1">PDCD1</button></div>
+    <div class="chips"><span title="Knocking these out impairs T cell function">Required</span>
+      <button data-g="ZAP70">ZAP70</button><button data-g="LCK">LCK</button><button data-g="CD28">CD28</button><button data-g="IL2RA">IL2RA</button><button data-g="STAT5B">STAT5B</button><button data-g="IRF4">IRF4</button><button data-g="BATF">BATF</button></div>
   </section>
 
   <div class="tabs">
@@ -246,12 +247,12 @@ footer.site-footer a:hover{color:var(--ink)}
   <span><a href="index.html">Paper site</a> &middot; <a href="https://github.com/yuncongmao/TFuncDB">GitHub</a></span>
 </footer>
 
-<script src="assets/explore.js?v=1796168479" defer></script>
+<script src="assets/explore.js?v=1796222219" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1796168479';
+  var __EXPECTED_BUILD__ = '1796222219';
   var KEY = '__BUILD_EXPLORE';
   addEventListener('load', function () {
     setTimeout(function () {

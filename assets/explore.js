@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_EXPLORE = '1796168479';
+/*build*/window.__BUILD_EXPLORE = '1796222219';
 /* TFuncDB — gene / assay explorer */
 (function () {
 'use strict';
@@ -750,7 +750,7 @@ function build(p) {
     '</div>';
   p.appendChild(how);
   var note = h('p', 'cmp-note', p);
-  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Genes failing either filter stay grey and are not assigned to a quadrant. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
+  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Genes failing either filter stay grey and are not assigned to a quadrant; among those that pass, a dot grows larger and darker, and gains an outline past four calls, with the amount of independent evidence behind it, so the best-supported genes stand out. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
 
   load('X', DEF_X, true);
   load('Y', DEF_Y);
@@ -891,14 +891,27 @@ window.__cmpPaint = function () {
     if (q) counts[q]++;
     var on = C.hl[p.g];
     if (on) hits.push(p);
+    /* evidence = how many independent calls back this gene, in the chosen unit.
+       Radius and opacity both grow with it, so well-supported genes read first. */
+    var ev = (C.sigUnit === 'studies' ? p.dx + p.dy : p.sx + p.sy);
+    var k = ev > 6 ? 6 : ev;
+    var r = 1.7, a = 1, rgb = null;
     if (C.quad !== 'all' && q !== C.quad && !on) {
-      g.fillStyle = 'rgba(154,156,163,.20)';
-    } else if (q === 'RB') g.fillStyle = 'rgba(181,54,43,.55)';
-    else if (q === 'RT') g.fillStyle = 'rgba(201,138,30,.5)';
-    else if (q === 'LB') g.fillStyle = 'rgba(47,125,82,.5)';
-    else if (q === 'LT') g.fillStyle = 'rgba(47,111,181,.5)';
-    else g.fillStyle = 'rgba(154,156,163,.30)';
-    g.beginPath(); g.arc(X(p.x), Y(p.y), 2.1, 0, 6.2832); g.fill();
+      g.fillStyle = 'rgba(154,156,163,.18)';
+    } else if (q) {
+      rgb = q === 'RB' ? '181,54,43' : q === 'RT' ? '201,138,30'
+          : q === 'LB' ? '47,125,82' : '47,111,181';
+      r = 2.0 + k * 0.42;
+      a = 0.42 + k * 0.085;
+      g.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(2) + ')';
+    } else {
+      g.fillStyle = 'rgba(154,156,163,.26)';
+    }
+    g.beginPath(); g.arc(X(p.x), Y(p.y), r, 0, 6.2832); g.fill();
+    if (rgb && ev >= 4) {
+      g.strokeStyle = 'rgba(' + rgb + ',.95)';
+      g.lineWidth = 0.9; g.stroke();
+    }
   });
   hits.forEach(function (p) {
     g.beginPath(); g.arc(X(p.x), Y(p.y), 4.4, 0, 6.2832);

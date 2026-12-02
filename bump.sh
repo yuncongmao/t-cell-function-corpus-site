@@ -15,6 +15,10 @@ for page, asset in pairs:
     h = re.sub(r'(src=")' + re.escape(asset) + r'(\?v=[0-9a-f]+)?(")',
                lambda m: m.group(1) + asset + '?v=' + build + m.group(3), h)
     h = re.sub(r"(__EXPECTED_BUILD__\s*=\s*')[^']*(')", r"\g<1>" + build + r"\2", h)
+    # The hosted PDF is replaced in place, so stamp the build onto its links too;
+    # without this a browser keeps serving whichever copy it cached first.
+    h = re.sub(r'(href="paper/funcmap-preprint\.pdf)(\?v=[0-9]+)?(#[^"]*)?(")',
+               lambda m: m.group(1) + '?v=' + build + (m.group(3) or '') + m.group(4), h)
     open(page, 'w', encoding='utf-8').write(h)
     print(page, '->', asset + '?v=' + build)
 PY

@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_EXPLORE = '1796222219';
+/*build*/window.__BUILD_EXPLORE = '1796223060';
 /* TFuncDB — gene / assay explorer */
 (function () {
 'use strict';
@@ -579,7 +579,10 @@ function drawer(a) {
 var E = window.__E, S = E.S, $ = E.$, h = E.h;
 var C = { axes: null, cache: {}, X: null, Y: null, pts: [], quad: 'all',
           thr: 0.15, hl: {}, dpr: 1, view: 'ko', minSig: 2, sigUnit: 'assays' };
-var DEF_X = 'c-proliferation--crisprn', DEF_Y = 'r-t-cell-persistence--crisprn';
+var DEF_X = 'c-proliferation--crisprn', DEF_Y = 'c-persistence--crisprn';
+/* Canonical brakes and required genes, prefilled as worked examples. Each sits in its
+   expected quadrant on the default axes and clears the default significance filter. */
+var EXAMPLES = 'CBLB, SOCS1, RASA2, ARID1A, FAS, CD5, ZAP70, LCK, CD28, IL2RA, IRF4, BATF';
 
 window.renderCompare = function () {
   var p = $('#panel-cmp');
@@ -687,12 +690,15 @@ function build(p) {
   var l2 = h('label', '', bar);
   l2.appendChild(document.createTextNode('Highlight'));
   var sq = h('input', '', l2); sq.type = 'search';
-  sq.placeholder = 'PDCD1, TOX, CBLB…';
-  sq.oninput = function () {
+  sq.placeholder = 'CBLB, ZAP70, RASA2…';
+  sq.value = EXAMPLES;
+  sq.title = 'Comma-separated gene symbols. Prefilled with canonical examples — clear it to show none.';
+  function applyHl() {
     C.hl = {};
     sq.value.toUpperCase().split(/[\s,;]+/).forEach(function (g) { if (g) C.hl[g] = 1; });
-    paint();
-  };
+  }
+  applyHl();
+  sq.oninput = function () { applyHl(); paint(); };
   h('span', 'count', bar, '').id = 'cmpcount';
 
   var wrap = h('div', 'cmp-wrap', p);
@@ -750,7 +756,7 @@ function build(p) {
     '</div>';
   p.appendChild(how);
   var note = h('p', 'cmp-note', p);
-  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Genes failing either filter stay grey and are not assigned to a quadrant; among those that pass, a dot grows larger and darker, and gains an outline past four calls, with the amount of independent evidence behind it, so the best-supported genes stand out. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
+  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Here are some examples: six canonical brakes, whose knockout improves T\u00a0cell function, sit in the upper right, and six genes required for it sit in the lower left \u2014 clear the <b>Highlight</b> box to remove them. Genes failing either filter stay grey and are not assigned to a quadrant; among those that pass, a dot grows larger and darker, and gains an outline past four calls, with the amount of independent evidence behind it, so the best-supported genes stand out. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
 
   load('X', DEF_X, true);
   load('Y', DEF_Y);

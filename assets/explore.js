@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_EXPLORE = '1796224604';
+/*build*/window.__BUILD_EXPLORE = '1796235330';
 /* TFuncDB — gene / assay explorer */
 (function () {
 'use strict';
@@ -582,7 +582,7 @@ var C = { axes: null, cache: {}, X: null, Y: null, pts: [], quad: 'all',
 var DEF_X = 'c-proliferation--crisprn', DEF_Y = 'c-persistence--crisprn';
 /* Canonical brakes and required genes, prefilled as worked examples. Each sits in its
    expected quadrant on the default axes and clears the default significance filter. */
-var EXAMPLES = 'CBLB, SOCS1, RASA2, ARID1A, FAS, CD5, ZAP70, LCK, CD28, IL2RA, IRF4, BATF';
+var EXAMPLES = 'CBLB, SOCS1, PTPN2, RASA2, ARID1A, FAS, CD5, ZAP70, LCK, CD28, IL2RA, IRF4, BATF';
 
 window.renderCompare = function () {
   var p = $('#panel-cmp');
@@ -756,7 +756,7 @@ function build(p) {
     '</div>';
   p.appendChild(how);
   var note = h('p', 'cmp-note', p);
-  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Here are some examples: six canonical brakes, whose knockout improves T\u00a0cell function, sit in the upper right, and six genes required for it sit in the lower left \u2014 clear the <b>Highlight</b> box to remove them. Genes failing either filter stay grey and are not assigned to a quadrant; among those that pass, a dot grows larger and darker, and gains an outline past four calls, with the amount of independent evidence behind it, so the best-supported genes stand out. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
+  note.innerHTML = 'Each point is a gene. For every assay on an axis the gene is ranked within that assay; those ranks are averaged, then ranked again across genes, so both axes spread evenly from <b>\u22120.5</b> to <b>+0.5</b> and are directly comparable. <b>Min. effect size</b> leaves genes closer to zero than that on either axis uncalled, drawn grey. <b>Significant in \u2265</b> keeps only genes called at FDR &lt; 0.1, counted across both axes together; switch the unit between <b>assays</b> and <b>studies</b>, since several assays from one paper are weaker evidence than the same number of independent papers. Here are some examples: seven canonical brakes, whose knockout improves T\u00a0cell function, sit in the upper right, and six genes required for it sit in the lower left \u2014 clear the <b>Highlight</b> box to remove them. Four of them \u2014 <b>PTPN2</b> and <b>SOCS1</b> upper right, <b>BATF</b> and <b>IL2RA</b> lower left \u2014 are the genes labelled in Figure\u00a01e of the paper. PTPN2 is called significant in only one assay, so it falls below the default evidence filter and is drawn as a highlight rather than a coloured quadrant point. Genes failing either filter stay grey and are not assigned to a quadrant; among those that pass, a dot grows larger and darker, and gains an outline past four calls, with the amount of independent evidence behind it, so the best-supported genes stand out. Axes stay within one perturbation modality, since a knockout and a CRISPRa effect are not comparable. With <b>Effect of knocking out</b> selected, loss-of-function axes are sign-flipped so right and up mean the knockout raises the phenotype; <b>Gene role</b> shows the corpus\u2019s native convention, where positive means the gene promotes it.';
 
   load('X', DEF_X, true);
   load('Y', DEF_Y);
@@ -955,9 +955,31 @@ function overlay(hits, X, Y) {
   var ov = $('#cmpov');
   ov.innerHTML = '';
   ov.setAttribute('viewBox', '0 0 ' + geom.W + ' ' + geom.H);
+  /* Labels are nudged off one another so that two genes at almost the same
+     point (PTPN2 and SOCS1, for instance) both stay readable. */
+  var placed = [];
+  function clash(b) {
+    for (var i = 0; i < placed.length; i++) {
+      var a = placed[i];
+      if (b.x < a.x2 && b.x2 > a.x && b.y < a.y2 && b.y2 > a.y) return true;
+    }
+    return false;
+  }
   hits.slice(0, 40).forEach(function (p) {
+    var w = p.g.length * 6.6 + 4, cx = X(p.x), cy = Y(p.y);
+    var cand = [[cx + 7, cy - 6], [cx - 7 - w, cy - 6], [cx + 7, cy + 14],
+                [cx - 7 - w, cy + 14], [cx + 7, cy - 20], [cx - 7 - w, cy - 20],
+                [cx + 7, cy + 26], [cx - 7 - w, cy + 26]];
+    var lx = cand[0][0], ly = cand[0][1];
+    for (var k = 0; k < cand.length; k++) {
+      var bx = cand[k][0], by = cand[k][1];
+      if (bx < 2 || bx + w > geom.W - 2) continue;
+      var box = { x: bx - 1, y: by - 10, x2: bx + w + 1, y2: by + 3 };
+      if (!clash(box)) { lx = bx; ly = by; placed.push(box); break; }
+      if (k === cand.length - 1) placed.push(box);
+    }
     var t = document.createElementNS(NS, 'text');
-    t.setAttribute('x', X(p.x) + 7); t.setAttribute('y', Y(p.y) - 6);
+    t.setAttribute('x', lx); t.setAttribute('y', ly);
     t.setAttribute('font-family', 'Inter,system-ui,sans-serif');
     t.setAttribute('font-size', '11.5'); t.setAttribute('font-weight', '600');
     t.setAttribute('fill', '#111113');

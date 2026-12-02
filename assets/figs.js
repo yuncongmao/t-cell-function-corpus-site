@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_FIGS = '1796224604';
+/*build*/window.__BUILD_FIGS = '1796235330';
 /* Native figures — benchmark explorer reads the paper's Source Data CSVs. */
 (function () {
 'use strict';
@@ -264,10 +264,10 @@ var F = window.__fig, el = F.el, label = F.label, tag = F.tag;
 var SHADE = ['#111113', '#55585f', '#8d9097', '#bcbdc1', '#dedfe1'];
 
 var GROUPS = [
-  { name: 'Species', parts: [['Human', 123, 822242], ['Mouse', 48, 329852], ['Rat', 11, 104467]] },
-  { name: 'Antigen receptor', parts: [['TCR', 118, 883519], ['CAR', 64, 373042]] },
-  { name: 'Perturbation', parts: [['CRISPR knockout', 132, 1054206], ['Knock-in', 30, 3000], ['CRISPR activation', 10, 149984], ['Overexpression', 7, 11799], ['CRISPR interference', 3, 37572]] },
-  { name: 'Library scale', parts: [['Focused', 85, 10522], ['Genome-wide', 63, 1167943], ['Intermediate', 34, 78096]] }
+  { name: 'Species', parts: [['Human', 122, 803354], ['Mouse', 48, 329852], ['Rat', 11, 104467]] },
+  { name: 'Antigen receptor', parts: [['TCR', 117, 864631], ['CAR', 64, 373042]] },
+  { name: 'Perturbation', parts: [['CRISPR knockout', 131, 1035318], ['Knock-in', 30, 3000], ['CRISPR activation', 10, 149984], ['Overexpression', 7, 11799], ['CRISPR interference', 3, 37572]] },
+  { name: 'Library scale', parts: [['Focused', 85, 10522], ['Genome-wide', 62, 1149055], ['Intermediate', 34, 78096]] }
 ];
 
 window.__corpus = function (host) {
@@ -315,8 +315,8 @@ window.__corpus = function (host) {
 /* ── corpus vs BioGRID ORCS ─────────────────────────────────── */
 var ORCS = [
   ['Primary T-cell publications', 38, [['BioGRID ORCS', 7], ['FITdb', 26], ['TCPGdb', 18]]],
-  ['Functional screens', 113, [['BioGRID ORCS', 15], ['FITdb', 36], ['TCPGdb', 25]]],
-  ['Metadata dimensions (of 36)', 33, [['BioGRID ORCS', 16], ['FITdb', 22], ['TCPGdb', 12]]]
+  ['Functional screens', 93, [['BioGRID ORCS', 16], ['FITdb', 37], ['TCPGdb', 27]]],
+  ['Metadata fields (of 66)', 64, [['BioGRID ORCS', 41], ['FITdb', 35], ['TCPGdb', 21]]]
 ];
 var ORCS_COL = ['#8d7fa6', '#2f9fb5', '#8fd3c3'];
 

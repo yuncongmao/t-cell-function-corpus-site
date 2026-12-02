@@ -1,6 +1,6 @@
 # T Cell Function Corpus — project website
 
-Source for <https://yuncongmao.github.io/t-cell-function-corpus/>.
+Source for <https://yuncongmao.github.io/tfuncdb-site/>.
 
 Static site, no build step: `index.html` plus `static/images/`. GitHub Pages serves it directly.
 
@@ -11,12 +11,12 @@ git init
 git add .
 git commit -m "Project website"
 git branch -M main
-git remote add origin https://github.com/yuncongmao/t-cell-function-corpus.git
+git remote add origin https://github.com/yuncongmao/tfuncdb-site.git
 git push -u origin main
 ```
 
 Then in the repo on GitHub: **Settings → Pages → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save.**
-The site goes live at `https://yuncongmao.github.io/t-cell-function-corpus/` within a minute or two.
+The site goes live at `https://yuncongmao.github.io/tfuncdb-site/` within a minute or two.
 
 `.nojekyll` is included so Pages serves every file as-is (Jekyll otherwise ignores paths starting with `_`).
 
